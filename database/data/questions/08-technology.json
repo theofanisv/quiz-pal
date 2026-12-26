@@ -56,7 +56,7 @@
         { "text": { "en": "What does AI stand for?", "el": "Τι σημαίνει το AI;" },
           "answers": { "en": ["Automated Interface", "Artificial Intelligence", "Advanced Internet", "Applied Informatics"], "el": ["Automated Interface", "Artificial Intelligence", "Advanced Internet", "Applied Informatics"] }, "correct": 1, "difficulty": 1,
           "explanation": { "en": "The term comes from a 1955 proposal: ten people would study the subject for two months, the next summer.", "el": "Ο όρος βγαίνει από μια πρόταση του 1955: δέκα άνθρωποι θα μελετούσαν το θέμα για δύο μήνες, το επόμενο καλοκαίρι." }, "source_url": "https://en.wikipedia.org/wiki/Dartmouth_workshop" },
-        { "text": { "en": "Which messaging app owned by Meta uses end-to-end encryption by default?", "el": "Ποια εφαρμογή μηνυμάτων της Meta χρησιμοποιεί κρυπτογράφηση από άκρο σε άκρο εξ ορισμού;" },
+        { "text": { "en": "Which messaging app owned by Meta uses end-to-end encryption by default?", "el": "Ποια εφαρμογή μηνυμάτων της Meta χρησιμοποιεί από προεπιλογή κρυπτογράφηση από άκρο σε άκρο;" },
           "answers": { "en": ["Telegram", "Signal", "WhatsApp", "Viber"], "el": ["Telegram", "Signal", "WhatsApp", "Viber"] }, "correct": 2, "difficulty": 1,
           "explanation": { "en": "The name plays with \"What's up?\". Facebook bought it in 2014 for over 19 billion dollars.", "el": "Το όνομα παίζει με το «What's up?», δηλαδή «Τι γίνεται;». Το Facebook το αγόρασε το 2014 για πάνω από 19 δισ. δολάρια." }, "source_url": "https://en.wikipedia.org/wiki/WhatsApp" },
         { "text": { "en": "Who chose the @ symbol for email addresses in 1971?", "el": "Ποιος επέλεξε το σύμβολο @ για τις διευθύνσεις email το 1971;" },
