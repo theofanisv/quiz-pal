@@ -45,7 +45,7 @@ A question that gets in has all of these:
   rule out in step 3 than open ones (things an astronaut might smuggle).
 - **At home in both languages:** it works for Greek and international players, with no English wordplay or acronyms.
 - **Still true in five years:** no "currently", no standing records, no rankings that move.
-- **Quick to read:** question up to 90 characters in English and 100 in Greek, answers up to 30.
+- **Quick to read:** question up to 90 characters in English and 100 in Greek, answers up to 30 and 35.
 
 Vary the position of the right answer, and set `difficulty`: 1 when most of a group would get it, 2 for about half, 3
 for few.
@@ -117,6 +117,6 @@ the JSON files by path. The commit message says how many questions went where an
 One table per category: English, Greek, correct answer, source. Say how many drafts were dropped in steps 3 and 5, and
 name anything you are less than sure about. Then invite the owner to name the ones to take out:
 
-- **Commit not on `origin/main` yet:** delete those questions from the file.
+- **Commit not on `origin/main` yet:** delete those questions from the file. The local database keeps their rows.
 - **Already on `origin/main`:** rewrite them into better ones with `"replaces": "<old English text>"`. The importer never
   deletes rows, so a deleted question would stay in the production database.
