@@ -64,6 +64,16 @@
         { "text": { "en": "Which actor played James Bond in the most official films?", "el": "Ποιος ηθοποιός υποδύθηκε τον Τζέιμς Μποντ στις περισσότερες επίσημες ταινίες;" },
           "answers": { "en": ["Sean Connery", "Roger Moore", "Pierce Brosnan", "Daniel Craig"], "el": ["Σον Κόνερι", "Ρότζερ Μουρ", "Πιρς Μπρόσναν", "Ντάνιελ Κρεγκ"] }, "correct": 1, "difficulty": 3 },
         { "text": { "en": "In \"Toy Story\", what is the name of the cowboy doll?", "el": "Στο «Toy Story», πώς λέγεται η κούκλα-καουμπόι;" },
-          "answers": { "en": ["Buzz", "Woody", "Rex", "Slinky"], "el": ["Μπαζ", "Γούντι", "Ρεξ", "Σλίνκι"] }, "correct": 1, "difficulty": 1 }
+          "answers": { "en": ["Buzz", "Woody", "Rex", "Slinky"], "el": ["Μπαζ", "Γούντι", "Ρεξ", "Σλίνκι"] }, "correct": 1, "difficulty": 1 },
+        { "text": { "en": "What was used as blood in the shower scene of \"Psycho\"?", "el": "Τι χρησιμοποίησαν για αίμα στη σκηνή του ντους στο «Ψυχώ»;" },
+          "answers": { "en": ["Chocolate syrup", "Ketchup", "Red wine", "Beetroot juice"], "el": ["Σιρόπι σοκολάτας", "Κέτσαπ", "Κόκκινο κρασί", "Χυμό παντζαριού"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What nearly wiped out \"Toy Story 2\" while it was being made?", "el": "Τι παραλίγο να καταστρέψει το «Toy Story 2» όσο το έφτιαχναν;" },
+          "answers": { "en": ["The only copy was stolen", "Its files were deleted", "The studio caught fire", "The computers were flooded"], "el": ["Έκλεψαν το μοναδικό αντίγραφο", "Σβήστηκαν τα αρχεία του", "Έπιασε φωτιά το στούντιο", "Πλημμύρισαν οι υπολογιστές"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "What were the Oscars made of during World War II?", "el": "Από τι ήταν φτιαγμένα τα Όσκαρ στον Β΄ Παγκόσμιο Πόλεμο;" },
+          "answers": { "en": ["Coloured glass", "Carved wood", "Painted plaster", "Melted bullets"], "el": ["Από χρωματιστό γυαλί", "Από σκαλιστό ξύλο", "Από βαμμένο γύψο", "Από λιωμένες σφαίρες"] }, "correct": 2, "difficulty": 2 },
+        { "text": { "en": "Which animals' mating sounds became the raptors' bark in \"Jurassic Park\"?", "el": "Ποιου ζώου οι ήχοι στο ζευγάρωμα έγιναν το γάβγισμα των ράπτορ στο «Jurassic Park»;" },
+          "answers": { "en": ["Pigs", "Camels", "Foxes", "Tortoises"], "el": ["Του γουρουνιού", "Της καμήλας", "Της αλεπούς", "Της χελώνας"] }, "correct": 3, "difficulty": 3 },
+        { "text": { "en": "Who was Indiana Jones named after?", "el": "Από ποιον πήρε το όνομά του ο Ιντιάνα Τζόουνς;" },
+          "answers": { "en": ["Steven Spielberg's teacher", "George Lucas's dog", "Harrison Ford's grandfather", "A real archaeologist"], "el": ["Τον δάσκαλο του Σπίλμπεργκ", "Τον σκύλο του Τζορτζ Λούκας", "Τον παππού του Χάρισον Φορντ", "Έναν αληθινό αρχαιολόγο"] }, "correct": 1, "difficulty": 2 }
     ]
 }

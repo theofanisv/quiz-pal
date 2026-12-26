@@ -64,6 +64,16 @@
         { "text": { "en": "Which long-necked instrument is at the heart of Greek rebetiko music?", "el": "Ποιο όργανο με μακρύ μπράτσο βρίσκεται στην καρδιά του ρεμπέτικου;" },
           "answers": { "en": ["Bouzouki", "Balalaika", "Oud", "Mandolin"], "el": ["Μπουζούκι", "Μπαλαλάικα", "Ούτι", "Μαντολίνο"] }, "correct": 0, "difficulty": 1 },
         { "text": { "en": "Which band released \"Hotel California\"?", "el": "Ποιο συγκρότημα κυκλοφόρησε το «Hotel California»;" },
-          "answers": { "en": ["Fleetwood Mac", "Eagles", "The Beach Boys", "Lynyrd Skynyrd"], "el": ["Fleetwood Mac", "Eagles", "The Beach Boys", "Lynyrd Skynyrd"] }, "correct": 1, "difficulty": 1 }
+          "answers": { "en": ["Fleetwood Mac", "Eagles", "The Beach Boys", "Lynyrd Skynyrd"], "el": ["Fleetwood Mac", "Eagles", "The Beach Boys", "Lynyrd Skynyrd"] }, "correct": 1, "difficulty": 1 },
+        { "text": { "en": "Which song earned a company about 2 million dollars a year until 2015?", "el": "Ποιο τραγούδι έφερνε σε μια εταιρεία περίπου 2 εκατ. δολάρια τον χρόνο ως το 2015;" },
+          "answers": { "en": ["Happy Birthday to You", "Frère Jacques", "Jingle Bells", "Silent Night"], "el": ["Happy Birthday to You", "Frère Jacques", "Jingle Bells", "Άγια Νύχτα"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What could none of the Beatles do?", "el": "Τι δεν ήξερε να κάνει κανένας από τους Beatles;" },
+          "answers": { "en": ["Play the piano", "Drive a car", "Read music", "Swim"], "el": ["Να παίζει πιάνο", "Να οδηγεί αυτοκίνητο", "Να διαβάζει νότες", "Να κολυμπάει"] }, "correct": 2, "difficulty": 2 },
+        { "text": { "en": "According to a 2015 study, what helps get a song out of your head?", "el": "Σύμφωνα με έρευνα του 2015, τι βοηθά να φύγει ένα τραγούδι που σου έχει κολλήσει;" },
+          "answers": { "en": ["Holding your breath", "Chewing gum", "Closing your eyes", "Drinking cold water"], "el": ["Να κρατάς την αναπνοή σου", "Να μασάς τσίχλα", "Να κλείνεις τα μάτια", "Να πίνεις κρύο νερό"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "The piano's full name is Italian. What does it mean?", "el": "Το πλήρες όνομα του πιάνου είναι ιταλικό. Τι σημαίνει;" },
+          "answers": { "en": ["Black and white", "Wood and string", "Slow and fast", "Soft and loud"], "el": ["Μαύρο και άσπρο", "Ξύλο και χορδή", "Αργά και γρήγορα", "Σιγανά και δυνατά"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "What does an orchestra in Vienna make its instruments from before each concert?", "el": "Από τι φτιάχνει τα όργανά της πριν από κάθε συναυλία μια ορχήστρα στη Βιέννη;" },
+          "answers": { "en": ["Blocks of ice", "Old bicycles", "Chocolate", "Fresh vegetables"], "el": ["Από κομμάτια πάγου", "Από παλιά ποδήλατα", "Από σοκολάτα", "Από φρέσκα λαχανικά"] }, "correct": 3, "difficulty": 2 }
     ]
 }

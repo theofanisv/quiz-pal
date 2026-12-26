@@ -64,6 +64,16 @@
         { "text": { "en": "Which is the only continent with no native bees?", "el": "Ποια είναι η μόνη ήπειρος χωρίς ντόπιες μέλισσες;" },
           "answers": { "en": ["Africa", "Antarctica", "Australia", "Europe"], "el": ["Αφρική", "Ανταρκτική", "Αυστραλία", "Ευρώπη"] }, "correct": 1, "difficulty": 1 },
         { "text": { "en": "What is the most common surname in the world?", "el": "Ποιο είναι το πιο συνηθισμένο επώνυμο στον κόσμο;" },
-          "answers": { "en": ["Smith", "Wang", "García", "Nguyen"], "el": ["Σμιθ", "Γουάνγκ", "Γκαρσία", "Νγκουγιέν"] }, "correct": 1, "difficulty": 2 }
+          "answers": { "en": ["Smith", "Wang", "García", "Nguyen"], "el": ["Σμιθ", "Γουάνγκ", "Γκαρσία", "Νγκουγιέν"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "About how long is a billion seconds?", "el": "Πόσος χρόνος είναι περίπου ένα δισεκατομμύριο δευτερόλεπτα;" },
+          "answers": { "en": ["32 years", "3 years", "32 days", "320 years"], "el": ["32 χρόνια", "3 χρόνια", "32 μέρες", "320 χρόνια"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What is the smallest group in which two people probably share a birthday?", "el": "Ποια είναι η μικρότερη παρέα όπου δύο άτομα μάλλον έχουν γενέθλια την ίδια μέρα;" },
+          "answers": { "en": ["23 people", "183 people", "100 people", "57 people"], "el": ["23 άτομα", "183 άτομα", "100 άτομα", "57 άτομα"] }, "correct": 0, "difficulty": 3 },
+        { "text": { "en": "What were the inventors of bubble wrap trying to make?", "el": "Τι προσπαθούσαν να φτιάξουν οι εφευρέτες του πλαστικού με τις φουσκάλες;" },
+          "answers": { "en": ["A pool cover", "A raincoat", "Wallpaper", "A mattress"], "el": ["Κάλυμμα πισίνας", "Αδιάβροχο", "Ταπετσαρία τοίχου", "Στρώμα ύπνου"] }, "correct": 2, "difficulty": 2 },
+        { "text": { "en": "What is the national animal of Scotland?", "el": "Ποιο είναι το εθνικό ζώο της Σκωτίας;" },
+          "answers": { "en": ["The sheep", "The unicorn", "The golden eagle", "The red deer"], "el": ["Το πρόβατο", "Ο μονόκερος", "Ο χρυσαετός", "Το κόκκινο ελάφι"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "What did a 1970s ad campaign turn into Japan's Christmas meal?", "el": "Ποιο φαγητό έγινε χριστουγεννιάτικο έθιμο στην Ιαπωνία με μια καμπάνια της δεκαετίας του ’70;" },
+          "answers": { "en": ["Pizza", "Fried chicken", "Sushi", "Roast turkey"], "el": ["Η πίτσα", "Το τηγανητό κοτόπουλο", "Το σούσι", "Η ψητή γαλοπούλα"] }, "correct": 1, "difficulty": 2 }
     ]
 }

@@ -64,6 +64,16 @@
         { "text": { "en": "What is the boiling point of water at sea level?", "el": "Ποιο είναι το σημείο βρασμού του νερού στο επίπεδο της θάλασσας;" },
           "answers": { "en": ["90 °C", "100 °C", "110 °C", "120 °C"], "el": ["90 °C", "100 °C", "110 °C", "120 °C"] }, "correct": 1, "difficulty": 1 },
         { "text": { "en": "Lightning is roughly how many times hotter than the surface of the Sun?", "el": "Πόσες φορές περίπου πιο καυτός είναι ένας κεραυνός από την επιφάνεια του Ήλιου;" },
-          "answers": { "en": ["Half as hot", "About the same", "About 5 times", "About 50 times"], "el": ["Μισό", "Περίπου το ίδιο", "Περίπου 5 φορές", "Περίπου 50 φορές"] }, "correct": 2, "difficulty": 3 }
+          "answers": { "en": ["Half as hot", "About the same", "About 5 times", "About 50 times"], "el": ["Μισό", "Περίπου το ίδιο", "Περίπου 5 φορές", "Περίπου 50 φορές"] }, "correct": 2, "difficulty": 3 },
+        { "text": { "en": "What shape is the poop of the wombat, an Australian marsupial?", "el": "Τι σχήμα έχουν τα κακά του γουόμπατ, ενός μαρσιποφόρου της Αυστραλίας;" },
+          "answers": { "en": ["Rings", "Cubes", "Balls", "Pyramids"], "el": ["Δαχτυλιδιού", "Κύβου", "Μπάλας", "Πυραμίδας"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "Which of these lived closest in time to the T. rex?", "el": "Ποιος από αυτούς έζησε πιο κοντά χρονικά στον τυραννόσαυρο;" },
+          "answers": { "en": ["The Diplodocus", "The Allosaurus", "The human", "The Stegosaurus"], "el": ["Ο διπλόδοκος", "Ο αλλόσαυρος", "Ο άνθρωπος", "Ο στεγόσαυρος"] }, "correct": 2, "difficulty": 3 },
+        { "text": { "en": "If you could fold a sheet of paper in half 42 times, how high would it reach?", "el": "Αν μπορούσες να διπλώσεις ένα χαρτί στη μέση 42 φορές, πόσο ψηλά θα έφτανε;" },
+          "answers": { "en": ["The top of Everest", "The Moon", "The top of the Eiffel Tower", "The Sun"], "el": ["Στην κορυφή του Έβερεστ", "Στη Σελήνη", "Στην κορυφή του Πύργου του Άιφελ", "Στον Ήλιο"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "Which of these is the elephant's closest relative?", "el": "Ποιο από αυτά τα ζώα είναι ο πιο κοντινός συγγενής του ελέφαντα;" },
+          "answers": { "en": ["The wild boar", "The rhinoceros", "The hippopotamus", "The sea cow"], "el": ["Ο αγριόχοιρος", "Ο ρινόκερος", "Ο ιπποπόταμος", "Η θαλάσσια αγελάδα"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Which of these feels no pain when a surgeon touches it?", "el": "Ποιο από αυτά δεν πονάει όταν το αγγίζει ο χειρουργός;" },
+          "answers": { "en": ["The eye", "The tongue", "The brain", "The lips"], "el": ["Το μάτι", "Η γλώσσα", "Ο εγκέφαλος", "Τα χείλη"] }, "correct": 2, "difficulty": 2 }
     ]
 }

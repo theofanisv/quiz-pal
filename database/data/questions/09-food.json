@@ -64,6 +64,16 @@
         { "text": { "en": "Which vegetable is called \"aubergine\" in British English?", "el": "Ποιο λαχανικό λέγεται «aubergine» στα βρετανικά αγγλικά;" },
           "answers": { "en": ["Zucchini", "Eggplant", "Squash", "Pumpkin"], "el": ["Κολοκυθάκι", "Μελιτζάνα", "Κολοκύθα", "Γλυκοκολοκύθα"] }, "correct": 1, "difficulty": 2 },
         { "text": { "en": "Kopi luwak, one of the world's most expensive coffees, is made with the help of which animal?", "el": "Ο kopi luwak, ένας από τους ακριβότερους καφέδες στον κόσμο, παράγεται με τη βοήθεια ποιου ζώου;" },
-          "answers": { "en": ["Monkey", "Civet", "Elephant", "Bat"], "el": ["Μαϊμού", "Μοσχογαλή (civet)", "Ελέφαντας", "Νυχτερίδα"] }, "correct": 1, "difficulty": 3 }
+          "answers": { "en": ["Monkey", "Civet", "Elephant", "Bat"], "el": ["Μαϊμού", "Μοσχογαλή (civet)", "Ελέφαντας", "Νυχτερίδα"] }, "correct": 1, "difficulty": 3 },
+        { "text": { "en": "In Denmark, what do friends throw all over you if you're unmarried at 25?", "el": "Στη Δανία, με τι σε λούζουν οι φίλοι σου αν στα 25 σου δεν έχεις παντρευτεί;" },
+          "answers": { "en": ["Flour", "Cinnamon", "Rice", "Sugar"], "el": ["Με αλεύρι", "Με κανέλα", "Με ρύζι", "Με ζάχαρη"] }, "correct": 1, "difficulty": 3 },
+        { "text": { "en": "Which of these was the last to go on sale?", "el": "Ποιο από αυτά βγήκε τελευταίο στην αγορά;" },
+          "answers": { "en": ["Coca-Cola", "Ready-sliced bread", "The electric toaster", "Corn flakes"], "el": ["Η Coca-Cola", "Το ψωμί σε έτοιμες φέτες", "Η ηλεκτρική φρυγανιέρα", "Τα κορν φλέικς"] }, "correct": 1, "difficulty": 3 },
+        { "text": { "en": "What was the job of one of the two men who invented the candyfloss machine?", "el": "Τι δουλειά έκανε ο ένας από τους δύο εφευρέτες της μηχανής για μαλλί της γριάς;" },
+          "answers": { "en": ["Dentist", "Magician", "Barber", "Pharmacist"], "el": ["Οδοντίατρος", "Ταχυδακτυλουργός", "Κουρέας", "Φαρμακοποιός"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "How long after the tin can was the can opener invented?", "el": "Πόσο καιρό μετά την κονσέρβα εφευρέθηκε το ανοιχτήρι κονσέρβας;" },
+          "answers": { "en": ["A few months", "About 5 years", "About 15 years", "Over 40 years"], "el": ["Λίγους μήνες", "Περίπου 5 χρόνια", "Περίπου 15 χρόνια", "Πάνω από 40 χρόνια"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Which of these birds did the ancient Romans never eat?", "el": "Ποιο από αυτά τα πουλιά δεν έφαγαν ποτέ οι αρχαίοι Ρωμαίοι;" },
+          "answers": { "en": ["Turkey", "Flamingo", "Peacock", "Ostrich"], "el": ["Γαλοπούλα", "Φλαμίνγκο", "Παγώνι", "Στρουθοκάμηλο"] }, "correct": 0, "difficulty": 2 }
     ]
 }

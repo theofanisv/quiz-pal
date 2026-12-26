@@ -64,6 +64,16 @@
         { "text": { "en": "In which year did Nelson Mandela become President of South Africa?", "el": "Ποια χρονιά έγινε ο Νέλσον Μαντέλα Πρόεδρος της Νότιας Αφρικής;" },
           "answers": { "en": ["1990", "1994", "1999", "2004"], "el": ["1990", "1994", "1999", "2004"] }, "correct": 1, "difficulty": 2 },
         { "text": { "en": "Which city was the capital of the Byzantine Empire?", "el": "Ποια πόλη ήταν η πρωτεύουσα της Βυζαντινής Αυτοκρατορίας;" },
-          "answers": { "en": ["Athens", "Rome", "Constantinople", "Alexandria"], "el": ["Αθήνα", "Ρώμη", "Κωνσταντινούπολη", "Αλεξάνδρεια"] }, "correct": 2, "difficulty": 1 }
+          "answers": { "en": ["Athens", "Rome", "Constantinople", "Alexandria"], "el": ["Αθήνα", "Ρώμη", "Κωνσταντινούπολη", "Αλεξάνδρεια"] }, "correct": 2, "difficulty": 1 },
+        { "text": { "en": "Which of these is the oldest?", "el": "Ποιο από αυτά είναι το παλαιότερο;" },
+          "answers": { "en": ["The University of Oxford", "Machu Picchu in Peru", "The Aztec Empire", "The Ottoman Empire"], "el": ["Το Πανεπιστήμιο της Οξφόρδης", "Το Μάτσου Πίτσου στο Περού", "Η αυτοκρατορία των Αζτέκων", "Η Οθωμανική Αυτοκρατορία"] }, "correct": 0, "difficulty": 3 },
+        { "text": { "en": "Which of these is closest in time to Cleopatra?", "el": "Τι από αυτά είναι πιο κοντά χρονικά στην Κλεοπάτρα;" },
+          "answers": { "en": ["Carving the Great Sphinx", "Building the Great Pyramid", "The world's first writing", "The first Moon landing"], "el": ["Η κατασκευή της Μεγάλης Σφίγγας", "Η κατασκευή της Μεγάλης Πυραμίδας", "Η πρώτη γραφή στον κόσμο", "Η πρώτη προσελήνωση"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Which film came out in the year France last used the guillotine?", "el": "Ποια ταινία βγήκε τη χρονιά που η Γαλλία χρησιμοποίησε για τελευταία φορά την γκιλοτίνα;" },
+          "answers": { "en": ["Star Wars", "Snow White", "Psycho", "Casablanca"], "el": ["Ο Πόλεμος των Άστρων", "Η Χιονάτη", "Ψυχώ", "Καζαμπλάνκα"] }, "correct": 0, "difficulty": 3 },
+        { "text": { "en": "Which animals did the Australian army fight, and fail to beat, in 1932?", "el": "Ποια ζώα πολέμησε ο αυστραλιανός στρατός το 1932, χωρίς να τα νικήσει;" },
+          "answers": { "en": ["Rabbits", "Emus", "Camels", "Kangaroos"], "el": ["Τα κουνέλια", "Τα εμού", "Τις καμήλες", "Τα καγκουρό"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "In 1518, crowds of people in Strasbourg couldn't stop doing what?", "el": "Τι δεν μπορούσαν να σταματήσουν να κάνουν πολλοί κάτοικοι του Στρασβούργου το 1518;" },
+          "answers": { "en": ["Sneezing", "Singing", "Laughing", "Dancing"], "el": ["Να φτερνίζονται", "Να τραγουδούν", "Να γελούν", "Να χορεύουν"] }, "correct": 3, "difficulty": 2 }
     ]
 }

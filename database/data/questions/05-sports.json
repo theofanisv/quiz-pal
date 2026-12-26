@@ -64,6 +64,16 @@
         { "text": { "en": "How many minutes of playing time does an NBA game have?", "el": "Πόσα λεπτά καθαρού χρόνου έχει ένας αγώνας του NBA;" },
           "answers": { "en": ["40", "48", "60", "80"], "el": ["40", "48", "60", "80"] }, "correct": 1, "difficulty": 2 },
         { "text": { "en": "Which city hosted the 2004 Summer Olympics?", "el": "Ποια πόλη φιλοξένησε τους Θερινούς Ολυμπιακούς Αγώνες του 2004;" },
-          "answers": { "en": ["Sydney", "Beijing", "Athens", "Barcelona"], "el": ["Σίδνεϊ", "Πεκίνο", "Αθήνα", "Βαρκελώνη"] }, "correct": 2, "difficulty": 1 }
+          "answers": { "en": ["Sydney", "Beijing", "Athens", "Barcelona"], "el": ["Σίδνεϊ", "Πεκίνο", "Αθήνα", "Βαρκελώνη"] }, "correct": 2, "difficulty": 1 },
+        { "text": { "en": "For which of these were medals once awarded at the Olympic Games?", "el": "Για ποιο από αυτά δίνονταν κάποτε μετάλλια στους Ολυμπιακούς Αγώνες;" },
+          "answers": { "en": ["Cooking", "Painting", "Billiards", "Chess"], "el": ["Μαγειρική", "Ζωγραφική", "Μπιλιάρδο", "Σκάκι"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "What gave today's marathon its exact length?", "el": "Τι καθόρισε την ακριβή απόσταση του σημερινού μαραθωνίου;" },
+          "answers": { "en": ["The 1908 London course", "The 1896 Athens course", "The limits set by doctors", "The Marathon-to-Athens road"], "el": ["Η διαδρομή του 1908 στο Λονδίνο", "Η διαδρομή του 1896 στην Αθήνα", "Το όριο που έβαλαν οι γιατροί", "Ο δρόμος Μαραθώνας-Αθήνα"] }, "correct": 0, "difficulty": 3 },
+        { "text": { "en": "What inspired football's yellow and red cards?", "el": "Από τι εμπνεύστηκαν την κίτρινη και την κόκκινη κάρτα στο ποδόσφαιρο;" },
+          "answers": { "en": ["Playing cards", "Traffic lights", "Beach warning flags", "The Spanish flag"], "el": ["Από την τράπουλα", "Από τα φανάρια", "Από τις σημαίες στις παραλίες", "Από τη σημαία της Ισπανίας"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "Which ball sport has an astronaut played on the Moon?", "el": "Ποιο άθλημα με μπάλα έχει παίξει αστροναύτης στη Σελήνη;" },
+          "answers": { "en": ["Tennis", "Baseball", "Football", "Golf"], "el": ["Τένις", "Μπέιζμπολ", "Ποδόσφαιρο", "Γκολφ"] }, "correct": 3, "difficulty": 1 },
+        { "text": { "en": "What were the first basketball hoops?", "el": "Τι ήταν οι πρώτες μπασκέτες;" },
+          "answers": { "en": ["Peach baskets", "Barrel rings", "Metal buckets", "Fishing nets"], "el": ["Καλάθια για ροδάκινα", "Στεφάνια βαρελιών", "Μεταλλικοί κουβάδες", "Δίχτυα ψαρέματος"] }, "correct": 0, "difficulty": 1 }
     ]
 }

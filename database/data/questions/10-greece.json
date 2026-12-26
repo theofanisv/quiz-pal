@@ -64,6 +64,16 @@
         { "text": { "en": "Which Greek city is known as the \"co-capital\"?", "el": "Ποια ελληνική πόλη είναι γνωστή ως η «συμπρωτεύουσα»;" },
           "answers": { "en": ["Patras", "Larissa", "Thessaloniki", "Volos"], "el": ["Πάτρα", "Λάρισα", "Θεσσαλονίκη", "Βόλος"] }, "correct": 2, "difficulty": 1 },
         { "text": { "en": "Which philosopher was sentenced to death by drinking hemlock?", "el": "Ποιος φιλόσοφος καταδικάστηκε σε θάνατο πίνοντας κώνειο;" },
-          "answers": { "en": ["Plato", "Aristotle", "Socrates", "Diogenes"], "el": ["Πλάτωνας", "Αριστοτέλης", "Σωκράτης", "Διογένης"] }, "correct": 2, "difficulty": 1 }
+          "answers": { "en": ["Plato", "Aristotle", "Socrates", "Diogenes"], "el": ["Πλάτωνας", "Αριστοτέλης", "Σωκράτης", "Διογένης"] }, "correct": 2, "difficulty": 1 },
+        { "text": { "en": "What did most ancient Greek marble statues look like when new?", "el": "Πώς ήταν τα περισσότερα αρχαία ελληνικά μαρμάρινα αγάλματα όταν ήταν καινούργια;" },
+          "answers": { "en": ["Painted in bright colours", "Polished black", "Plain white", "Covered in silver"], "el": ["Βαμμένα με έντονα χρώματα", "Γυαλιστερά μαύρα", "Κατάλευκα", "Καλυμμένα με ασήμι"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "Hero of Alexandria designed an ancient coin-operated machine. What did it give?", "el": "Ο Ήρων ο Αλεξανδρεύς σχεδίασε στην αρχαιότητα ένα μηχάνημα που δούλευε με κέρμα. Τι έδινε;" },
+          "answers": { "en": ["Olive oil", "Bread", "Holy water", "Perfume"], "el": ["Λάδι", "Ψωμί", "Αγιασμό", "Άρωμα"] }, "correct": 2, "difficulty": 2 },
+        { "text": { "en": "Which food is Pythagoras said to have banned for his followers?", "el": "Ποιο φαγητό λέγεται ότι απαγόρευε ο Πυθαγόρας στους μαθητές του;" },
+          "answers": { "en": ["Broad beans", "Garlic", "Figs", "Bread"], "el": ["Τα κουκιά", "Το σκόρδο", "Τα σύκα", "Το ψωμί"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What did some ancient Greek gyms sell as medicine?", "el": "Τι πουλούσαν για φάρμακο κάποια αρχαία ελληνικά γυμναστήρια;" },
+          "answers": { "en": ["Donkey milk", "Athletes' sweat", "Snake venom", "Crushed shells"], "el": ["Γάλα γαϊδούρας", "Ιδρώτα αθλητών", "Δηλητήριο φιδιών", "Τριμμένα κοχύλια"] }, "correct": 1, "difficulty": 3 },
+        { "text": { "en": "How many stanzas does the poem behind the Greek national anthem have?", "el": "Πόσες στροφές έχει ολόκληρο το ποίημα του ελληνικού εθνικού ύμνου;" },
+          "answers": { "en": ["158", "88", "24", "4"], "el": ["158", "88", "24", "4"] }, "correct": 0, "difficulty": 3 }
     ]
 }

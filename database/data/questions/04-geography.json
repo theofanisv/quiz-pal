@@ -64,6 +64,16 @@
         { "text": { "en": "Which is the largest island in the world?", "el": "Ποιο είναι το μεγαλύτερο νησί στον κόσμο;" },
           "answers": { "en": ["Borneo", "Madagascar", "Greenland", "New Guinea"], "el": ["Βόρνεο", "Μαδαγασκάρη", "Γροιλανδία", "Νέα Γουινέα"] }, "correct": 2, "difficulty": 1 },
         { "text": { "en": "The Panama Canal connects the Atlantic Ocean with which other ocean?", "el": "Η Διώρυγα του Παναμά συνδέει τον Ατλαντικό με ποιον άλλο ωκεανό;" },
-          "answers": { "en": ["Indian", "Pacific", "Arctic", "Southern"], "el": ["Ινδικό", "Ειρηνικό", "Αρκτικό", "Νότιο"] }, "correct": 1, "difficulty": 1 }
+          "answers": { "en": ["Indian", "Pacific", "Arctic", "Southern"], "el": ["Ινδικό", "Ειρηνικό", "Αρκτικό", "Νότιο"] }, "correct": 1, "difficulty": 1 },
+        { "text": { "en": "Which US state is closest to Africa?", "el": "Ποια πολιτεία των ΗΠΑ είναι πιο κοντά στην Αφρική;" },
+          "answers": { "en": ["North Carolina", "Maine", "Florida", "New York"], "el": ["Η Βόρεια Καρολίνα", "Το Μέιν", "Η Φλόριντα", "Η Νέα Υόρκη"] }, "correct": 1, "difficulty": 2 },
+        { "text": { "en": "With which country does France share its longest land border?", "el": "Με ποια χώρα έχει η Γαλλία τα μεγαλύτερα χερσαία σύνορα;" },
+          "answers": { "en": ["Brazil", "Spain", "Germany", "Belgium"], "el": ["Βραζιλία", "Ισπανία", "Γερμανία", "Βέλγιο"] }, "correct": 0, "difficulty": 3 },
+        { "text": { "en": "What covers most of the Sahara?", "el": "Τι καλύπτει το μεγαλύτερο μέρος της Σαχάρας;" },
+          "answers": { "en": ["Salt flats", "Dry grass", "Sand dunes", "Rock and gravel"], "el": ["Αλμυρές πεδιάδες", "Ξερά χόρτα", "Αμμόλοφοι", "Βράχια και χαλίκια"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Which of these cities is the farthest north?", "el": "Ποια από αυτές τις πόλεις είναι η πιο βόρεια;" },
+          "answers": { "en": ["Boston", "New York", "Toronto", "Milan"], "el": ["Βοστώνη", "Νέα Υόρκη", "Τορόντο", "Μιλάνο"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Which country's calendar runs seven to eight years behind ours?", "el": "Ποιας χώρας το ημερολόγιο είναι επτά με οκτώ χρόνια πίσω από το δικό μας;" },
+          "answers": { "en": ["Thailand", "Ethiopia", "Nepal", "Iran"], "el": ["Ταϊλάνδη", "Αιθιοπία", "Νεπάλ", "Ιράν"] }, "correct": 1, "difficulty": 2 }
     ]
 }

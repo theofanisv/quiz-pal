@@ -64,6 +64,16 @@
         { "text": { "en": "Which element is used to make most computer chips?", "el": "Ποιο στοιχείο χρησιμοποιείται για την κατασκευή των περισσότερων τσιπ υπολογιστών;" },
           "answers": { "en": ["Carbon", "Silicon", "Copper", "Aluminium"], "el": ["Άνθρακας", "Πυρίτιο", "Χαλκός", "Αλουμίνιο"] }, "correct": 1, "difficulty": 1 },
         { "text": { "en": "What does the \"QR\" in QR code stand for?", "el": "Τι σημαίνει το «QR» στο QR code;" },
-          "answers": { "en": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"], "el": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"] }, "correct": 0, "difficulty": 2 }
+          "answers": { "en": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"], "el": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What was the world's first webcam pointed at?", "el": "Τι έδειχνε η πρώτη webcam στον κόσμο;" },
+          "answers": { "en": ["A fish tank", "A car park", "A front door", "A coffee pot"], "el": ["Ένα ενυδρείο", "Ένα πάρκινγκ", "Μια εξώπορτα", "Μια καφετιέρα"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "How much RAM did the computer that guided Apollo 11 to the Moon have?", "el": "Πόση μνήμη RAM είχε ο υπολογιστής που οδήγησε το Apollo 11 στη Σελήνη;" },
+          "answers": { "en": ["About 4 KB", "About 512 KB", "About 1 GB", "About 64 MB"], "el": ["Περίπου 4 KB", "Περίπου 512 KB", "Περίπου 1 GB", "Περίπου 64 MB"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "What did Nintendo make when it was founded in 1889?", "el": "Τι έφτιαχνε η Nintendo όταν ιδρύθηκε το 1889;" },
+          "answers": { "en": ["Wooden toys", "Umbrellas", "Kimonos", "Playing cards"], "el": ["Ξύλινα παιχνίδια", "Ομπρέλες", "Κιμονό", "Τράπουλες"] }, "correct": 3, "difficulty": 2 },
+        { "text": { "en": "Who is Bluetooth named after?", "el": "Από ποιον πήρε το όνομά του το Bluetooth;" },
+          "answers": { "en": ["A Viking king", "A comic book hero", "The inventor's dog", "A pirate"], "el": ["Έναν βασιλιά των Βίκινγκ", "Έναν ήρωα κόμικ", "Τον σκύλο του εφευρέτη", "Έναν πειρατή"] }, "correct": 0, "difficulty": 2 },
+        { "text": { "en": "Which of these was invented first?", "el": "Ποιο από αυτά εφευρέθηκε πρώτο;" },
+          "answers": { "en": ["The radio", "The telephone", "The television", "The fax machine"], "el": ["Το ραδιόφωνο", "Το τηλέφωνο", "Η τηλεόραση", "Το φαξ"] }, "correct": 3, "difficulty": 3 }
     ]
 }
