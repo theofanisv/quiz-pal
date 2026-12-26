@@ -79,6 +79,6 @@
           "explanation": { "en": "King Harald Bluetooth united the Danish tribes, as the technology unites devices. The logo is his initials in runes.", "el": "Ο βασιλιάς Χάραλντ «Μπλούτουθ» ένωσε τις φυλές της Δανίας, όπως η τεχνολογία ενώνει συσκευές. Το λογότυπο είναι τα αρχικά του σε ρούνους." }, "source_url": "https://en.wikipedia.org/wiki/Bluetooth" },
         { "text": { "en": "Which of these was invented first?", "el": "Ποιο από αυτά εφευρέθηκε πρώτο;" },
           "answers": { "en": ["The radio", "The telephone", "The television", "The fax machine"], "el": ["Το ραδιόφωνο", "Το τηλέφωνο", "Η τηλεόραση", "Το φαξ"] }, "correct": 3, "difficulty": 3,
-          "explanation": { "en": "Alexander Bain patented an early kind of fax in 1843. Bell patented the telephone 33 years later.", "el": "Ο Αλεξάντερ Μπέιν πήρε δίπλωμα ευρεσιτεχνίας για ένα πρώιμο είδος φαξ το 1843. Ο Μπελ πήρε το δικό του για το τηλέφωνο 33 χρόνια αργότερα." }, "source_url": "https://en.wikipedia.org/wiki/Fax" }
+          "explanation": { "en": "Alexander Bain's experimental fax of 1843 worked over telegraph wires. Bell patented the telephone in 1876.", "el": "Το πειραματικό φαξ του Αλεξάντερ Μπέιν, το 1843, δούλευε με καλώδια τηλεγράφου. Ο Μπελ πήρε δίπλωμα ευρεσιτεχνίας για το τηλέφωνο το 1876." }, "source_url": "https://hackaday.com/2016/02/17/faxing-in-1843" }
     ]
 }
