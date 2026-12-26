@@ -50,12 +50,15 @@ Check every point, in both languages when Greek is present:
 - The Greek text means the same as the English, and `answers.el[i]` is the translation of `answers.en[i]`, in
   the same order.
 - The answers are four distinct, non-empty strings, and no text is longer than 500 characters.
+- The `explanation`, when there is one, is right in both languages, and its `source_url` still opens and supports it.
 
 Fact-check with web search and keep one source link per verdict. If the evidence is mixed, call the question
 "unclear" and leave it for the owner rather than guessing.
 
 ## 4. Fix the wrong ones in the JSON file
 
+- When the answer or the meaning of a question changes, change its `explanation` and `source_url` to match. Players see
+  them right after the answer.
 - Edit only what is wrong. Keep the file's formatting: the OpenTDB files have one question per line.
 - **Keep the English text when you can.** It is the key that matches the row on production. If the English text
   itself has to change, add `"replaces": "<old English text>"` to the question. The importer then renames the

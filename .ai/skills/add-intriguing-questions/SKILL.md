@@ -56,7 +56,8 @@ Drop the drafts that clearly miss the bar first. For each one left, **open** a r
 below. Wikipedia counts, a search summary doesn't. Many news and magazine sites block automated reading: when one does,
 use another source instead of retrying.
 
-1. The marked answer is right. Keep the link.
+1. The marked answer is right. Keep the link: players see it after the reveal, so prefer a page that states the answer
+   outright over one that only gives half of a comparison. It must be `https`.
 2. Each of the other three is wrong. "Very likely wrong" fails: swap the option for one you can rule out.
 3. It is not a popular myth. Search the claim together with "myth" or "debunked". Surprising facts are the ones most
    often repeated without being true.
@@ -64,7 +65,23 @@ use another source instead of retrying.
 Mixed evidence means the question goes, however good it is. "Which fingernail grows fastest?" looks safe (the middle
 finger, say most articles) until a 2024 study measures the thumb and index finger as faster.
 
-## 4. Write the Greek as a Greek would say it
+## 4. Write the explanation and the Greek
+
+After the reveal players see one line under the answers, with the link below it. Write it for every question:
+
+- One or two short sentences, up to 125 characters in English and 160 in Greek.
+- It says **why**, or adds the detail people will retell. It doesn't just repeat the answer.
+- Every number, date, name and "only" or "first" in it is on the linked page. Look each one up there; memory is not
+  enough.
+- It never casts doubt on the marked answer. When pages disagree, open the original source: Wikipedia said Hero's coin
+  machine gave "wine or holy water", his own text says water. If that doesn't settle it, drop the question.
+
+| Question | Line |
+| --- | --- |
+| Which of these is closest in time to Cleopatra? **The first Moon landing** | Cleopatra was born about 2,500 years after the Great Pyramid was built, but only 2,000 years before the Moon landing. |
+| What were the first basketball hoops? **Peach baskets** | The first basket still had its bottom, so someone had to fetch the ball after every score. |
+
+Then write all the Greek the way a Greek would say it.
 
 Translate the meaning, then reread it alone. Follow the bank: «quotes», `;` as the question mark, `1.440` and `42,195`,
 units like `χλμ`, titles and names the way Greeks know them. `answers.el[i]` translates `answers.en[i]`, and each
@@ -75,13 +92,16 @@ one answers the question in the right case and with the right article (Τι σχ
 Write the drafts to the scratchpad as category files, then strip the answers into a folder of their own:
 
 ```bash
-mkdir -p blind && jq 'del(.questions[] | .correct, .difficulty)' drafts.json > blind/questions.json
+mkdir -p blind && jq 'del(.questions[] | .correct, .difficulty, .explanation, .source_url)' drafts.json > blind/questions.json
 ```
 
 Give the blind file to a fresh agent, one per 25 or so questions, without your answers, sources or doubts, and tell it
 to open no other file in the scratchpad or the repository. Ask for these per question: the right option with a source
 it opened, any other option that could also be defended, whether the claim is disputed or dated, whether the Greek
 says the same thing and sounds natural, and a 1–5 score for "I would tell a friend this".
+
+When its answers are in, send the same agent the explanations with their links. It opens each page and says which
+claims the page doesn't support, and where the Greek line differs from the English or sounds unnatural.
 
 Fix or replace every question where the agent picked another option, could defend a second one, or scored it 1 or 2.
 Replacements, new options and changed claims go through steps 3 to 5 again. Smoother wording doesn't.
@@ -90,15 +110,17 @@ If more questions pass than you need, keep the highest scores while the four kin
 
 ## 6. Save, validate, commit
 
-Append to `database/data/questions/<nn>-<slug>.json` as text, in the existing two-line shape. Don't re-serialize the
+Append to `database/data/questions/<nn>-<slug>.json` as text, in the three-line shape below. Don't re-serialize the
 file, and leave the existing questions alone.
 
 ```json
         { "text": { "en": "What shape is wombat poop?", "el": "Τι σχήμα έχουν τα κακά του γουόμπατ;" },
-          "answers": { "en": ["Balls", "Cubes", "Pyramids", "Rings"], "el": ["Μπάλας", "Κύβου", "Πυραμίδας", "Δαχτυλιδιού"] }, "correct": 1, "difficulty": 2 }
+          "answers": { "en": ["Balls", "Cubes", "Pyramids", "Rings"], "el": ["Μπάλας", "Κύβου", "Πυραμίδας", "Δαχτυλιδιού"] }, "correct": 1, "difficulty": 2,
+          "explanation": { "en": "…", "el": "…" }, "source_url": "https://www.livescience.com/why-wombats-have-cubed-poop.html" }
 ```
 
-`correct` counts from 0. Players see the answers in a new order every round.
+`correct` counts from 0. Players see the answers in a new order every round. The importer rejects an explanation
+without a link, a link without an explanation, or either language missing.
 
 A **new category** is a new file with the next number, a new `slug` and `order`, and its name in both languages. Give it at
 least 30 questions, because a game can have 30 rounds.
@@ -109,13 +131,13 @@ php83 artisan test --compact tests/Feature/Actions/Questions/ImportQuestionsTest
 ```
 
 Another session may be working in this checkout: look at `git log --oneline -3` and `git status --short` first, and stage
-the JSON files by path. The commit message says how many questions went where and lists one source link per question.
+the JSON files by path. The commit message says how many questions went where.
 **Don't push or deploy** unless the owner asks.
 
 ## 7. Report
 
-One table per category: English, Greek, correct answer, source. Say how many drafts were dropped in steps 3 and 5, and
-name anything you are less than sure about. Then invite the owner to name the ones to take out:
+One table per category: English, Greek, correct answer, the English explanation, source. Say how many drafts were dropped
+in steps 3 and 5, and name anything you are less than sure about. Then invite the owner to name the ones to take out:
 
 - **Commit not on `origin/main` yet:** delete those questions from the file. The local database keeps their rows.
 - **Already on `origin/main`:** rewrite them into better ones with `"replaces": "<old English text>"`. The importer never
