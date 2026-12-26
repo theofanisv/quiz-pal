@@ -5,7 +5,9 @@ namespace App\Actions\Questions;
 use App\Enums\QuestionSource;
 use App\Models\Category;
 use App\Models\Question;
+use Closure;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
@@ -19,7 +21,10 @@ use InvalidArgumentException;
  * The English text identifies a question. To reword it without losing the row (its rounds and
  * review state), give the old English text as "replaces"; the row is renamed in place.
  *
- * @phpstan-type QuestionData array{text: array{en: string, el?: string}, answers: array{en: array<int, string>, el?: array<int, string>}, correct: int, difficulty?: int, replaces?: string}
+ * A question may carry an "explanation" (one line per language, shown after the reveal) and a
+ * "source_url" that proves it. They come together or not at all.
+ *
+ * @phpstan-type QuestionData array{text: array{en: string, el?: string}, answers: array{en: array<int, string>, el?: array<int, string>}, correct: int, difficulty?: int, explanation?: array{en: string, el: string}, source_url?: string, replaces?: string}
  * @phpstan-type CategoryData array{slug: string, order?: int, source?: mixed, external_id?: mixed, name: array{en: string, el: string}}
  */
 class ImportQuestions
@@ -102,6 +107,9 @@ class ImportQuestions
                     'answers_el' => isset($question['answers']['el']) ? array_values($question['answers']['el']) : null,
                     'correct_index' => $question['correct'],
                     'difficulty' => $question['difficulty'] ?? null,
+                    'explanation_en' => $question['explanation']['en'] ?? null,
+                    'explanation_el' => $question['explanation']['el'] ?? null,
+                    'source_url' => $question['source_url'] ?? null,
                 ])->save();
             }
 
@@ -236,6 +244,35 @@ class ImportQuestions
 
         if ($difficulty !== null && (! is_int($difficulty) || $difficulty < 1 || $difficulty > 3)) {
             throw $fail('"difficulty" must be 1, 2 or 3');
+        }
+
+        if (isset($question['explanation']) || isset($question['source_url'])) {
+            $this->validateExplanation($question, $fail);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $question
+     * @param  Closure(string): InvalidArgumentException  $fail
+     */
+    private function validateExplanation(array $question, Closure $fail): void
+    {
+        foreach (['en', 'el'] as $locale) {
+            $explanation = $question['explanation'][$locale] ?? null;
+
+            if (! is_string($explanation) || trim($explanation) === '') {
+                throw $fail("missing {$locale} explanation");
+            }
+
+            if (mb_strlen($explanation) > self::MAX_TEXT_LENGTH) {
+                throw $fail("{$locale} explanation is longer than ".self::MAX_TEXT_LENGTH.' characters');
+            }
+        }
+
+        $url = $question['source_url'] ?? null;
+
+        if (! is_string($url) || ! Str::isUrl($url, ['https']) || mb_strlen($url) > self::MAX_TEXT_LENGTH) {
+            throw $fail('"source_url" must be an https link of at most '.self::MAX_TEXT_LENGTH.' characters');
         }
     }
 }

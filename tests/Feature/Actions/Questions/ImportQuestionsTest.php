@@ -231,3 +231,33 @@ it('keeps the review state of a question when its file is imported again', funct
     expect($imported->reported_at->equalTo($reportedAt))->toBeTrue()
         ->and($imported->verified_at->equalTo($verifiedAt))->toBeTrue();
 });
+
+it('stores the explanation and its source, and clears them when the file no longer has them', function () {
+    app(ImportQuestions::class)->handleFile(mathsQuestionFile([
+        'explanation' => ['en' => 'Two pairs make four.', 'el' => 'Δύο ζευγάρια κάνουν τέσσερα.'],
+        'source_url' => 'https://en.wikipedia.org/wiki/4',
+    ]));
+
+    $question = Question::query()->sole();
+    expect($question->explanation_en)->toBe('Two pairs make four.')
+        ->and($question->explanation_el)->toBe('Δύο ζευγάρια κάνουν τέσσερα.')
+        ->and($question->source_url)->toBe('https://en.wikipedia.org/wiki/4');
+
+    app(ImportQuestions::class)->handleFile(mathsQuestionFile());
+
+    expect($question->fresh()->only(['explanation_en', 'explanation_el', 'source_url']))
+        ->toBe(['explanation_en' => null, 'explanation_el' => null, 'source_url' => null]);
+});
+
+it('rejects an incomplete explanation or an unsafe source', function (array $extra, string $reason) {
+    expect(fn () => app(ImportQuestions::class)->handleFile(mathsQuestionFile($extra)))
+        ->toThrow(InvalidArgumentException::class, "question #0: {$reason}");
+
+    assertDatabaseCount('questions', 0);
+})->with([
+    'no greek line' => [['explanation' => ['en' => 'Two pairs make four.'], 'source_url' => 'https://example.com'], 'missing el explanation'],
+    'a line that is too long' => [['explanation' => ['en' => str_repeat('a', 501), 'el' => 'Δύο.'], 'source_url' => 'https://example.com'], 'en explanation is longer than 500 characters'],
+    'a line without a source' => [['explanation' => ['en' => 'Two.', 'el' => 'Δύο.']], '"source_url" must be an https link'],
+    'a source without a line' => [['source_url' => 'https://example.com'], 'missing en explanation'],
+    'a script instead of a link' => [['explanation' => ['en' => 'Two.', 'el' => 'Δύο.'], 'source_url' => 'javascript:alert(1)'], '"source_url" must be an https link'],
+]);

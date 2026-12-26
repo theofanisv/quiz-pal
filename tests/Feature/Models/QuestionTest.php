@@ -63,3 +63,24 @@ it('keeps a reported question out of rotation until a review at or after the rep
     expect($inRotation)->toBe([$neverReported->id, $verified->id, $verifiedInTheSameSecond->id])
         ->and($awaitingReview)->toBe([$reported->id, $reportedAgain->id]);
 });
+
+it('explains the answer in the current locale', function () {
+    $question = Question::factory()->make([
+        'explanation_en' => 'Two pairs make four.',
+        'explanation_el' => 'Δύο ζευγάρια κάνουν τέσσερα.',
+    ]);
+
+    app()->setLocale('el');
+
+    expect($question->explanation)->toBe('Δύο ζευγάρια κάνουν τέσσερα.');
+});
+
+it('names the site its source is on', function (?string $url, ?string $name) {
+    $question = Question::factory()->make(['source_url' => $url]);
+
+    expect($question->source_name)->toBe($name);
+})->with([
+    'wikipedia in any language' => ['https://el.wikipedia.org/wiki/4', 'Wikipedia'],
+    'another site' => ['https://www.livescience.com/why-wombats-have-cubed-poop.html', 'livescience.com'],
+    'no source' => [null, null],
+]);

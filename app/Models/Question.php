@@ -12,8 +12,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
-#[Fillable(['category_id', 'text_en', 'text_el', 'answers_en', 'answers_el', 'correct_index', 'difficulty'])]
+#[Fillable(['category_id', 'text_en', 'text_el', 'answers_en', 'answers_el', 'correct_index', 'difficulty', 'explanation_en', 'explanation_el', 'source_url'])]
 class Question extends Model
 {
     /** @use HasFactory<QuestionFactory> */
@@ -115,5 +116,33 @@ class Question extends Model
     protected function answers(): Attribute
     {
         return Attribute::get(fn (): array => $this->localizedList('answers'));
+    }
+
+    /**
+     * The line that explains the answer in the current locale, or an empty string.
+     *
+     * @return Attribute<string, never>
+     */
+    protected function explanation(): Attribute
+    {
+        return Attribute::get(fn (): string => $this->localizedText('explanation'));
+    }
+
+    /**
+     * The site the source link leads to, for example "Wikipedia" or "livescience.com".
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function sourceName(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            $host = parse_url((string) $this->source_url, PHP_URL_HOST);
+
+            return match (true) {
+                ! is_string($host) => null,
+                str_ends_with($host, '.wikipedia.org') => 'Wikipedia',
+                default => Str::chopStart($host, 'www.'),
+            };
+        });
     }
 }

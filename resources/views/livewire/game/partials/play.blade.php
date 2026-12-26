@@ -75,6 +75,24 @@
             @endforeach
         </div>
 
+        @if ($revealed && $question->explanation !== '')
+            <flux:card class="flex items-start gap-3 rounded-3xl" data-test="explanation">
+                <flux:icon.light-bulb class="size-6 shrink-0 text-neon-amber" />
+
+                <div class="flex min-w-0 flex-col gap-1">
+                    <p>{{ $question->explanation }}</p>
+
+                    <p class="text-sm text-ink-muted">
+                        {{ __('Source:') }}
+                        <a href="{{ $question->source_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium underline underline-offset-4 hover:text-ink">
+                            {{ $question->source_name }}
+                            <flux:icon.arrow-top-right-on-square variant="micro" class="size-3.5" />
+                        </a>
+                    </p>
+                </div>
+            </flux:card>
+        @endif
+
         <flux:card class="flex flex-col gap-3 rounded-3xl">
             <h3 class="font-display text-base font-bold">{{ $revealed ? __('Scores') : __('Who has answered') }}</h3>
 

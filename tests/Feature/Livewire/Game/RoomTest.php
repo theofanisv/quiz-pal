@@ -500,6 +500,34 @@ describe('playing', function () {
             ->assertSee('Play again');
     });
 
+    it('explains the answer with a link to its source only after the reveal', function () {
+        [$room, $round, $player] = roomInPlay();
+        $round->question->update([
+            'explanation_en' => 'Rust in its soil makes Mars look red.',
+            'source_url' => 'https://en.wikipedia.org/wiki/Mars',
+        ]);
+        $page = Livewire::actingAs($player, 'player')
+            ->test(RoomPage::class, ['room' => $room])
+            ->assertDontSee('Rust in its soil')
+            ->assertDontSeeHtml('https://en.wikipedia.org/wiki/Mars');
+
+        $round->update(['revealed_at' => now()]);
+        $page->call('$refresh')
+            ->assertSee('Rust in its soil makes Mars look red.')
+            ->assertSeeHtml('href="https://en.wikipedia.org/wiki/Mars"')
+            ->assertSee('Wikipedia');
+    });
+
+    it('shows no explanation for a question that has none', function () {
+        [$room, $round, $player] = roomInPlay();
+        $round->update(['revealed_at' => now()]);
+
+        Livewire::actingAs($player, 'player')
+            ->test(RoomPage::class, ['room' => $room])
+            ->assertSee('Scores')
+            ->assertDontSeeHtml('data-test="explanation"');
+    });
+
     it('credits open trivia db while playing its questions', function () {
         [$room, $round, $player] = roomInPlay();
         $room->update(['question_source' => QuestionSource::OpenTdb]);

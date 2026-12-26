@@ -70,6 +70,13 @@ Questions live in `database/data/questions/`, one JSON file per category:
 
 `correct` is the zero-based index of the right answer in both answer lists; `difficulty` (1–3) is optional. Answers are shuffled for each round, the same way for every player.
 
+A question can also have an `explanation`, one line per language that players see after the reveal, together with a `source_url`, the `https` page that proves it:
+
+```json
+"explanation": { "en": "Iron rust in its soil gives Mars its red colour.", "el": "Η σκουριά στο έδαφός του δίνει στον Άρη το κόκκινο χρώμα." },
+"source_url": "https://en.wikipedia.org/wiki/Mars"
+```
+
 Import or update questions with:
 
 ```bash
