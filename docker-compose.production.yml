@@ -1,0 +1,190 @@
+# QuizPal in production on Coolify: https://quizpal.theograms.com
+#
+# Variables, preparation and the first deployment: resources/scripts/docker/README.md
+#
+# Coolify
+#   Build pack "Docker Compose", location /docker-compose.production.yml, branch main.
+#   Domain of the `web` service: https://quizpal.theograms.com:8080
+#     (the port is the container's; visitors still use 443)
+#   Redis's password and the Reverb keys are Coolify's generated SERVICE_PASSWORD_* values.
+#
+# Database
+#   MySQL is a resource of its own, `quizpal-mysql`, reached through "Connect To Predefined
+#   Network". It runs in UTC. The application writes UTC and MySQL reads it in the server's
+#   zone: with TZ=Europe/Athens every write fails for one hour each spring, at the times that
+#   Athens skips when the clocks change.
+#
+# Shared network
+#   Every service also joins the network that the applications share, under its service name.
+#   Redis and Reverb carry the application's name for that reason: a second application's
+#   `redis` would otherwise answer to the same host name.
+#
+# What a deployment does not do
+#   It never touches the database: no container runs `migrate` when it starts. Afterwards run
+#   `quizpal-release` in the web container.
+#   The scheduler sleeps until WORKERS_ENABLED=true.
+#
+# There is no queue worker, because nothing is queued: events broadcast at once
+# (ShouldBroadcastNow) and one-time operations run with --sync.
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: resources/scripts/docker/Dockerfile
+  restart: unless-stopped
+  volumes:
+    - storage:/var/www/html/storage
+    - snapshots:/var/www/html/database/snapshots
+    # Never created on the way: Docker would make it root's, and uid 33 could not write to it.
+    - type: bind
+      source: /data/logs/quizpal
+      target: /var/www/html/storage/logs
+      bind:
+        create_host_path: false
+  depends_on:
+    quizpal-redis:
+      condition: service_healthy
+  environment: &app-env
+    APP_NAME: "${APP_NAME:-QuizPal}"
+    APP_ENV: production
+    APP_KEY: "${APP_KEY:?}"
+    APP_DEBUG: "false"
+    APP_LOCALE: "${APP_LOCALE:-el}"
+    APP_URL: "${APP_URL:-https://quizpal.theograms.com}"
+    # Links built before the proxy's headers are read would otherwise start with http://.
+    ASSET_URL: "${APP_URL:-https://quizpal.theograms.com}"
+
+    DB_CONNECTION: mysql
+    DB_HOST: "${DB_HOST:?}"
+    DB_PORT: "${DB_PORT:-3306}"
+    DB_DATABASE: "${DB_DATABASE:?}"
+    DB_USERNAME: "${DB_USERNAME:?}"
+    DB_PASSWORD: "${DB_PASSWORD:?}"
+
+    SESSION_DRIVER: redis
+    CACHE_STORE: redis
+    QUEUE_CONNECTION: redis
+    REDIS_CLIENT: phpredis
+    REDIS_HOST: quizpal-redis
+    REDIS_PORT: "6379"
+    REDIS_PASSWORD: "${SERVICE_PASSWORD_REDIS}"
+
+    SESSION_SECURE_COOKIE: "true"
+    # Whose X-Forwarded-* headers are believed: Docker's networks, where Coolify's proxy is, and
+    # Cloudflare (https://www.cloudflare.com/ips/, read 2026-12-27). Not `*`: Cloudflare passes on
+    # whatever X-Forwarded-For a visitor sends, so with `*` a visitor picks their own address.
+    # Coolify's proxy must trust the same Cloudflare ranges, or it drops the visitor's address.
+    TRUSTED_PROXIES: "${TRUSTED_PROXIES:-10.0.0.0/8,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32}"
+
+    # stderr feeds Coolify's log view; daily keeps the files in storage/logs, one per day, and
+    # deletes the oldest.
+    LOG_STACK: "${LOG_STACK:-daily,stderr}"
+    LOG_DAILY_DAYS: "${LOG_DAILY_DAYS:-14}"
+    BACKUP_ARCHIVE_PASSWORD: "${BACKUP_ARCHIVE_PASSWORD:-}"
+
+    MAIL_MAILER: "${MAIL_MAILER:-log}"
+    MAIL_SCHEME: "${MAIL_SCHEME:-null}"
+    MAIL_HOST: "${MAIL_HOST:-127.0.0.1}"
+    MAIL_PORT: "${MAIL_PORT:-2525}"
+    MAIL_USERNAME: "${MAIL_USERNAME:-null}"
+    MAIL_PASSWORD: "${MAIL_PASSWORD:-null}"
+    MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:-hello@example.com}"
+
+    # The application publishes to quizpal-reverb directly, and checks its /up before a game
+    # may start (REVERB_HOST, PORT, SCHEME).
+    BROADCAST_CONNECTION: reverb
+    REVERB_APP_ID: "${SERVICE_PASSWORD_REVERBAPPID}"
+    REVERB_APP_KEY: "${SERVICE_PASSWORD_REVERBKEY}"
+    REVERB_APP_SECRET: "${SERVICE_PASSWORD_64_REVERBSECRET}"
+    REVERB_HOST: quizpal-reverb
+    REVERB_PORT: "8080"
+    REVERB_SCHEME: http
+    REVERB_SERVER_HOST: 0.0.0.0
+    REVERB_SERVER_PORT: "8080"
+    # The browser goes through web's nginx, at wss://<host>/app. Despite their name, these are
+    # read when a page is served, not when the JavaScript is built, so one image works at any
+    # address.
+    VITE_REVERB_APP_KEY: "${SERVICE_PASSWORD_REVERBKEY}"
+    VITE_REVERB_HOST: "${VITE_REVERB_HOST:-quizpal.theograms.com}"
+    VITE_REVERB_PORT: "${VITE_REVERB_PORT:-443}"
+    VITE_REVERB_SCHEME: https
+
+    # serversideup/php settings. Every player's browser asks for the page at the same moment, so
+    # keep the 20 PHP processes: with 5, players had to wait. QuizPal takes no uploads; the
+    # limit is the same in nginx and PHP.
+    PHP_OPCACHE_ENABLE: "1"
+    PHP_FPM_PM_MAX_CHILDREN: "20"
+    PHP_MAX_EXECUTION_TIME: "60"
+    PHP_UPLOAD_MAX_FILE_SIZE: 20M
+    PHP_POST_MAX_SIZE: 20M
+    NGINX_CLIENT_MAX_BODY_SIZE: 20M
+
+services:
+  quizpal-redis:
+    image: redis:7.4.11-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${SERVICE_PASSWORD_REDIS}"]
+    environment:
+      # Read by redis-cli, so the healthcheck authenticates without a password on its command line.
+      REDISCLI_AUTH: "${SERVICE_PASSWORD_REDIS}"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    <<: *app
+    environment:
+      <<: *app-env
+      # storage:link and optimize when the container starts. The image would migrate as well.
+      AUTORUN_ENABLED: "true"
+      AUTORUN_LARAVEL_MIGRATION: "false"
+    # The image asks for SIGQUIT, which its process manager ignores, so Docker would wait and then
+    # kill it. On SIGTERM it finishes the running requests and stops. With players online that
+    # takes about 8 seconds (worker_shutdown_timeout in the Dockerfile), too close to Docker's 10.
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8080/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  scheduler:
+    <<: *app
+    command: ["quizpal-scheduler"]
+    environment:
+      <<: *app-env
+      WORKERS_ENABLED: "${WORKERS_ENABLED:-false}"
+    # A PID 1 that reaps the processes the scheduled commands leave behind. Without it they pile
+    # up until the container can start no more.
+    init: true
+    stop_signal: SIGTERM
+    healthcheck:
+      test: ["CMD", "quizpal-scheduler", "health"]
+      start_period: 10s
+
+  quizpal-reverb:
+    <<: *app
+    command: ["php", "/var/www/html/artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    stop_signal: SIGTERM
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8080/up"]
+      start_period: 10s
+
+# Made by hand before the first deployment, so that deleting the application in Coolify leaves
+# them alone.
+volumes:
+  storage:
+    external: true
+    name: quizpal-storage
+  snapshots:
+    external: true
+    name: quizpal-snapshots
+  redis-data:
+    external: true
+    name: quizpal-redis-data

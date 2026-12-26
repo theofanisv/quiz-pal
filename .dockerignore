@@ -1,0 +1,44 @@
+# Build context of resources/scripts/docker/Dockerfile. Coolify builds from a clean
+# clone, so this mostly keeps local builds equally clean.
+.git
+.github
+.idea
+.vscode
+.zed
+.agents
+.ai
+.claude
+.notes
+.superpowers
+.mcp.json
+AGENTS.md
+CLAUDE.md
+boost.json
+**/.DS_Store
+.env
+.env.*
+!.env.example
+auth.json
+nginx.conf
+node_modules
+vendor
+tests
+.phpunit.cache
+.phpunit.result.cache
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+# The Mac's package list names dev packages that the image does not install.
+bootstrap/cache/*.php
+database/*.sqlite*
+database/snapshots
+storage/app/private/*
+storage/app/public/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
+storage/logs/*
+storage/pail
+storage/*.key
+*.log
