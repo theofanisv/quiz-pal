@@ -48,13 +48,15 @@ it('rejects a question that does not have four distinct answers in both language
 });
 
 it('imports every bundled category file and rejects duplicate questions across the dataset', function () {
+    $bankFiles = count(glob(database_path('data/questions/*.json')) ?: []);
+
     $result = app(ImportQuestions::class)->handleDirectory(database_path('data/questions'));
 
-    expect($result['files'])->toBe(10)
+    expect($result['files'])->toBe($bankFiles)
         ->and($result['questions'])->toBeGreaterThanOrEqual(300)
         ->and(Question::query()->count())->toBe($result['questions'])
         ->and(Question::query()->pluck('text_en')->map(fn (string $text): string => mb_strtolower($text))->duplicates())->toBeEmpty()
-        ->and(Category::query()->count())->toBe(10);
+        ->and(Category::query()->count())->toBe($bankFiles);
 });
 
 /**
@@ -119,12 +121,13 @@ it('rejects an unknown question source', function () {
 });
 
 it('imports the built-in bank and the open trivia db snapshot together', function () {
+    $bankFiles = count(glob(database_path('data/questions/*.json')) ?: []);
     $snapshotFiles = count(glob(database_path('data/opentdb/*.json')) ?: []);
 
     $result = app(ImportQuestions::class)->handleBundled();
 
-    expect($result['files'])->toBe(10 + $snapshotFiles)
-        ->and(Category::query()->forSource(QuestionSource::Custom)->count())->toBe(10)
+    expect($result['files'])->toBe($bankFiles + $snapshotFiles)
+        ->and(Category::query()->forSource(QuestionSource::Custom)->count())->toBe($bankFiles)
         ->and(Category::query()->forSource(QuestionSource::OpenTdb)->count())->toBe($snapshotFiles);
 });
 

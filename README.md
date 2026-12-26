@@ -13,7 +13,7 @@ The app and the whole question bank are available in **English and Greek**; ever
 - Speed-based scoring: a correct answer is worth 1000 points when instant and 500 at the buzzer; wrong answers score nothing
 - Final leaderboard and "play again" with the same players
 - Live updates through [Laravel Reverb](https://reverb.laravel.com) WebSockets. Reverb is mandatory: the lobby refuses to start a game while its server is down, and every page also polls every 10 seconds as a safety net for dropped connections
-- 300 curated questions across 10 categories, stored as bilingual JSON files and importable with one command
+- Hundreds of curated questions grouped by category, stored as bilingual JSON files and importable with one command
 
 ## How to play
 
