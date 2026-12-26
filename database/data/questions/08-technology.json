@@ -66,14 +66,19 @@
         { "text": { "en": "What does the \"QR\" in QR code stand for?", "el": "Τι σημαίνει το «QR» στο QR code;" },
           "answers": { "en": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"], "el": ["Quick Response", "Quality Rating", "Quantum Read", "Quick Reference"] }, "correct": 0, "difficulty": 2 },
         { "text": { "en": "What was the world's first webcam pointed at?", "el": "Τι έδειχνε η πρώτη webcam στον κόσμο;" },
-          "answers": { "en": ["A fish tank", "A car park", "A front door", "A coffee pot"], "el": ["Ένα ενυδρείο", "Ένα πάρκινγκ", "Μια εξώπορτα", "Μια καφετιέρα"] }, "correct": 3, "difficulty": 2 },
+          "answers": { "en": ["A fish tank", "A car park", "A front door", "A coffee pot"], "el": ["Ένα ενυδρείο", "Ένα πάρκινγκ", "Μια εξώπορτα", "Μια καφετιέρα"] }, "correct": 3, "difficulty": 2,
+          "explanation": { "en": "Cambridge researchers set it up in 1991, so that nobody would walk to the coffee machine and find it empty.", "el": "Την έστησαν ερευνητές στο Κέιμπριτζ το 1991, για να μην πηγαίνει κανείς ως την καφετιέρα και τη βρίσκει άδεια." }, "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot" },
         { "text": { "en": "How much RAM did the computer that guided Apollo 11 to the Moon have?", "el": "Πόση μνήμη RAM είχε ο υπολογιστής που οδήγησε το Apollo 11 στη Σελήνη;" },
-          "answers": { "en": ["About 4 KB", "About 512 KB", "About 1 GB", "About 64 MB"], "el": ["Περίπου 4 KB", "Περίπου 512 KB", "Περίπου 1 GB", "Περίπου 64 MB"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["About 4 KB", "About 512 KB", "About 1 GB", "About 64 MB"], "el": ["Περίπου 4 KB", "Περίπου 512 KB", "Περίπου 1 GB", "Περίπου 64 MB"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "Its RAM held 2,048 words of 16 bits each, which is 4 KB. One photo on your phone is hundreds of times bigger.", "el": "Η RAM του χωρούσε 2.048 λέξεις των 16 bit, δηλαδή 4 KB. Μία φωτογραφία στο κινητό σου είναι εκατοντάδες φορές μεγαλύτερη." }, "source_url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer" },
         { "text": { "en": "What did Nintendo make when it was founded in 1889?", "el": "Τι έφτιαχνε η Nintendo όταν ιδρύθηκε το 1889;" },
-          "answers": { "en": ["Wooden toys", "Umbrellas", "Kimonos", "Playing cards"], "el": ["Ξύλινα παιχνίδια", "Ομπρέλες", "Κιμονό", "Τράπουλες"] }, "correct": 3, "difficulty": 2 },
+          "answers": { "en": ["Wooden toys", "Umbrellas", "Kimonos", "Playing cards"], "el": ["Ξύλινα παιχνίδια", "Ομπρέλες", "Κιμονό", "Τράπουλες"] }, "correct": 3, "difficulty": 2,
+          "explanation": { "en": "It made hanafuda, Japanese cards with flowers on them, by hand. Toys came in the 1960s and video games later.", "el": "Έφτιαχνε στο χέρι χαναφούντα, γιαπωνέζικες τράπουλες με λουλούδια. Τα παιχνίδια ήρθαν τη δεκαετία του ’60 και τα βιντεοπαιχνίδια αργότερα." }, "source_url": "https://en.wikipedia.org/wiki/Nintendo" },
         { "text": { "en": "Who is Bluetooth named after?", "el": "Από ποιον πήρε το όνομά του το Bluetooth;" },
-          "answers": { "en": ["A Viking king", "A comic book hero", "The inventor's dog", "A pirate"], "el": ["Έναν βασιλιά των Βίκινγκ", "Έναν ήρωα κόμικ", "Τον σκύλο του εφευρέτη", "Έναν πειρατή"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["A Viking king", "A comic book hero", "The inventor's dog", "A pirate"], "el": ["Έναν βασιλιά των Βίκινγκ", "Έναν ήρωα κόμικ", "Τον σκύλο του εφευρέτη", "Έναν πειρατή"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "King Harald Bluetooth united the Danish tribes, as the technology unites devices. The logo is his initials in runes.", "el": "Ο βασιλιάς Χάραλντ «Μπλούτουθ» ένωσε τις φυλές της Δανίας, όπως η τεχνολογία ενώνει συσκευές. Το λογότυπο είναι τα αρχικά του σε ρούνους." }, "source_url": "https://en.wikipedia.org/wiki/Bluetooth" },
         { "text": { "en": "Which of these was invented first?", "el": "Ποιο από αυτά εφευρέθηκε πρώτο;" },
-          "answers": { "en": ["The radio", "The telephone", "The television", "The fax machine"], "el": ["Το ραδιόφωνο", "Το τηλέφωνο", "Η τηλεόραση", "Το φαξ"] }, "correct": 3, "difficulty": 3 }
+          "answers": { "en": ["The radio", "The telephone", "The television", "The fax machine"], "el": ["Το ραδιόφωνο", "Το τηλέφωνο", "Η τηλεόραση", "Το φαξ"] }, "correct": 3, "difficulty": 3,
+          "explanation": { "en": "Alexander Bain patented an early kind of fax in 1843. Bell patented the telephone 33 years later.", "el": "Ο Αλεξάντερ Μπέιν πήρε δίπλωμα ευρεσιτεχνίας για ένα πρώιμο είδος φαξ το 1843. Ο Μπελ πήρε το δικό του για το τηλέφωνο 33 χρόνια αργότερα." }, "source_url": "https://en.wikipedia.org/wiki/Fax" }
     ]
 }

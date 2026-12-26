@@ -66,14 +66,19 @@
         { "text": { "en": "Which philosopher was sentenced to death by drinking hemlock?", "el": "Ποιος φιλόσοφος καταδικάστηκε σε θάνατο πίνοντας κώνειο;" },
           "answers": { "en": ["Plato", "Aristotle", "Socrates", "Diogenes"], "el": ["Πλάτωνας", "Αριστοτέλης", "Σωκράτης", "Διογένης"] }, "correct": 2, "difficulty": 1 },
         { "text": { "en": "What did most ancient Greek marble statues look like when new?", "el": "Πώς ήταν τα περισσότερα αρχαία ελληνικά μαρμάρινα αγάλματα όταν ήταν καινούργια;" },
-          "answers": { "en": ["Painted in bright colours", "Polished black", "Plain white", "Covered in silver"], "el": ["Βαμμένα με έντονα χρώματα", "Γυαλιστερά μαύρα", "Κατάλευκα", "Καλυμμένα με ασήμι"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["Painted in bright colours", "Polished black", "Plain white", "Covered in silver"], "el": ["Βαμμένα με έντονα χρώματα", "Γυαλιστερά μαύρα", "Κατάλευκα", "Καλυμμένα με ασήμι"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "The paint wore off over time. Some statues still have traces of it, so experts can work out how they looked.", "el": "Τα χρώματα χάθηκαν με τον καιρό. Σε μερικά αγάλματα σώζονται ίχνη τους, κι έτσι οι ειδικοί μπορούν να βρουν πώς ήταν αρχικά." }, "source_url": "https://en.wikipedia.org/wiki/Ancient_Greek_sculpture" },
         { "text": { "en": "Hero of Alexandria designed an ancient coin-operated machine. What did it give?", "el": "Ο Ήρων ο Αλεξανδρεύς σχεδίασε στην αρχαιότητα ένα μηχάνημα που δούλευε με κέρμα. Τι έδινε;" },
-          "answers": { "en": ["Olive oil", "Bread", "Holy water", "Perfume"], "el": ["Λάδι", "Ψωμί", "Αγιασμό", "Άρωμα"] }, "correct": 2, "difficulty": 2 },
+          "answers": { "en": ["Olive oil", "Bread", "Holy water", "Perfume"], "el": ["Λάδι", "Ψωμί", "Αγιασμό", "Άρωμα"] }, "correct": 2, "difficulty": 2,
+          "explanation": { "en": "The coin landed on a plate and tipped a lever, which let the water flow. When the coin slid off, the water stopped.", "el": "Το κέρμα έπεφτε πάνω σε έναν δίσκο και έγερνε έναν μοχλό, κι έτσι έτρεχε το νερό. Μόλις το κέρμα γλιστρούσε και έπεφτε, το νερό σταματούσε." }, "source_url": "https://en.wikipedia.org/wiki/Hero_of_Alexandria" },
         { "text": { "en": "Which food is Pythagoras said to have banned for his followers?", "el": "Ποιο φαγητό λέγεται ότι απαγόρευε ο Πυθαγόρας στους μαθητές του;" },
-          "answers": { "en": ["Broad beans", "Garlic", "Figs", "Bread"], "el": ["Τα κουκιά", "Το σκόρδο", "Τα σύκα", "Το ψωμί"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["Broad beans", "Garlic", "Figs", "Bread"], "el": ["Τα κουκιά", "Το σκόρδο", "Τα σύκα", "Το ψωμί"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "One legend says he was killed because he refused to escape through a field of beans.", "el": "Ένας θρύλος λέει ότι τον σκότωσαν επειδή δεν δέχτηκε να ξεφύγει μέσα από ένα χωράφι με κουκιά." }, "source_url": "https://en.wikipedia.org/wiki/Pythagoras" },
         { "text": { "en": "What did some ancient Greek gyms sell as medicine?", "el": "Τι πουλούσαν για φάρμακο κάποια αρχαία ελληνικά γυμναστήρια;" },
-          "answers": { "en": ["Donkey milk", "Athletes' sweat", "Snake venom", "Crushed shells"], "el": ["Γάλα γαϊδούρας", "Ιδρώτα αθλητών", "Δηλητήριο φιδιών", "Τριμμένα κοχύλια"] }, "correct": 1, "difficulty": 3 },
+          "answers": { "en": ["Donkey milk", "Athletes' sweat", "Snake venom", "Crushed shells"], "el": ["Γάλα γαϊδούρας", "Ιδρώτα αθλητών", "Δηλητήριο φιδιών", "Τριμμένα κοχύλια"] }, "correct": 1, "difficulty": 3,
+          "explanation": { "en": "It was the mix of oil, sweat and dirt scraped off athletes. The ancient doctor Galen listed it among his medicines.", "el": "Ήταν το μείγμα από λάδι, ιδρώτα και βρομιά που έξυναν από τους αθλητές. Ο αρχαίος γιατρός Γαληνός το αναφέρει ανάμεσα στα φάρμακα." }, "source_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Aliptae.html" },
         { "text": { "en": "How many stanzas does the poem behind the Greek national anthem have?", "el": "Πόσες στροφές έχει ολόκληρο το ποίημα του ελληνικού εθνικού ύμνου;" },
-          "answers": { "en": ["158", "88", "24", "4"], "el": ["158", "88", "24", "4"] }, "correct": 0, "difficulty": 3 }
+          "answers": { "en": ["158", "88", "24", "4"], "el": ["158", "88", "24", "4"] }, "correct": 0, "difficulty": 3,
+          "explanation": { "en": "Only the first two became the anthem. Dionysios Solomos wrote the poem in 1823, and Cyprus uses it too.", "el": "Εθνικός ύμνος έγιναν μόνο οι δύο πρώτες. Το ποίημα το έγραψε ο Διονύσιος Σολωμός το 1823, και είναι ύμνος και της Κύπρου." }, "source_url": "https://en.wikipedia.org/wiki/Hymn_to_Liberty" }
     ]
 }

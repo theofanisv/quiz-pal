@@ -66,14 +66,19 @@
         { "text": { "en": "Kopi luwak, one of the world's most expensive coffees, is made with the help of which animal?", "el": "Ο kopi luwak, ένας από τους ακριβότερους καφέδες στον κόσμο, παράγεται με τη βοήθεια ποιου ζώου;" },
           "answers": { "en": ["Monkey", "Civet", "Elephant", "Bat"], "el": ["Μαϊμού", "Μοσχογαλή (civet)", "Ελέφαντας", "Νυχτερίδα"] }, "correct": 1, "difficulty": 3 },
         { "text": { "en": "In Denmark, what do friends throw all over you if you're unmarried at 25?", "el": "Στη Δανία, με τι σε λούζουν οι φίλοι σου αν στα 25 σου δεν έχεις παντρευτεί;" },
-          "answers": { "en": ["Flour", "Cinnamon", "Rice", "Sugar"], "el": ["Με αλεύρι", "Με κανέλα", "Με ρύζι", "Με ζάχαρη"] }, "correct": 1, "difficulty": 3 },
+          "answers": { "en": ["Flour", "Cinnamon", "Rice", "Sugar"], "el": ["Με αλεύρι", "Με κανέλα", "Με ρύζι", "Με ζάχαρη"] }, "correct": 1, "difficulty": 3,
+          "explanation": { "en": "And if you're still unmarried at 30, they use black pepper.", "el": "Κι αν φτάσεις στα 30 χωρίς γάμο, η κανέλα γίνεται μαύρο πιπέρι." }, "source_url": "https://www.visitdenmark.com/denmark/things-do/traditions-lifestyle/danish-traditions" },
         { "text": { "en": "Which of these was the last to go on sale?", "el": "Ποιο από αυτά βγήκε τελευταίο στην αγορά;" },
-          "answers": { "en": ["Coca-Cola", "Ready-sliced bread", "The electric toaster", "Corn flakes"], "el": ["Η Coca-Cola", "Το ψωμί σε έτοιμες φέτες", "Η ηλεκτρική φρυγανιέρα", "Τα κορν φλέικς"] }, "correct": 1, "difficulty": 3 },
+          "answers": { "en": ["Coca-Cola", "Ready-sliced bread", "The electric toaster", "Corn flakes"], "el": ["Η Coca-Cola", "Το ψωμί σε έτοιμες φέτες", "Η ηλεκτρική φρυγανιέρα", "Τα κορν φλέικς"] }, "correct": 1, "difficulty": 3,
+          "explanation": { "en": "Sliced bread was first sold in 1928, advertised as the greatest step forward in baking since bread was wrapped.", "el": "Το ψωμί σε φέτες πρωτοπουλήθηκε το 1928. Το διαφήμιζαν ως το μεγαλύτερο βήμα της αρτοποιίας από τότε που το ψωμί μπήκε σε περιτύλιγμα." }, "source_url": "https://en.wikipedia.org/wiki/Sliced_bread" },
         { "text": { "en": "What was the job of one of the two men who invented the candyfloss machine?", "el": "Τι δουλειά έκανε ο ένας από τους δύο εφευρέτες της μηχανής για μαλλί της γριάς;" },
-          "answers": { "en": ["Dentist", "Magician", "Barber", "Pharmacist"], "el": ["Οδοντίατρος", "Ταχυδακτυλουργός", "Κουρέας", "Φαρμακοποιός"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["Dentist", "Magician", "Barber", "Pharmacist"], "el": ["Οδοντίατρος", "Ταχυδακτυλουργός", "Κουρέας", "Φαρμακοποιός"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "Dentist William Morrison and confectioner John Wharton invented it in 1897. They called the candy \"fairy floss\".", "el": "Την εφηύραν το 1897 ο οδοντίατρος Γουίλιαμ Μόρισον και ο ζαχαροπλάστης Τζον Γουόρτον. Το γλυκό το έλεγαν «νεραϊδένιο νήμα»." }, "source_url": "https://www.guinnessworldrecords.com/world-records/630461-first-cotton-candy-candy-floss" },
         { "text": { "en": "How long after the tin can was the can opener invented?", "el": "Πόσο καιρό μετά την κονσέρβα εφευρέθηκε το ανοιχτήρι κονσέρβας;" },
-          "answers": { "en": ["A few months", "About 5 years", "About 15 years", "Over 40 years"], "el": ["Λίγους μήνες", "Περίπου 5 χρόνια", "Περίπου 15 χρόνια", "Πάνω από 40 χρόνια"] }, "correct": 3, "difficulty": 2 },
+          "answers": { "en": ["A few months", "About 5 years", "About 15 years", "Over 40 years"], "el": ["Λίγους μήνες", "Περίπου 5 χρόνια", "Περίπου 15 χρόνια", "Πάνω από 40 χρόνια"] }, "correct": 3, "difficulty": 2,
+          "explanation": { "en": "The tin can was patented in 1810 and the can opener in 1855. Early cans told you to use a chisel and hammer.", "el": "Η κονσέρβα πατενταρίστηκε το 1810 και το ανοιχτήρι το 1855. Οι πρώτες κονσέρβες έγραφαν να τις ανοίγεις με σφυρί και καλέμι." }, "source_url": "https://en.wikipedia.org/wiki/Can_opener" },
         { "text": { "en": "Which of these birds did the ancient Romans never eat?", "el": "Ποιο από αυτά τα πουλιά δεν έφαγαν ποτέ οι αρχαίοι Ρωμαίοι;" },
-          "answers": { "en": ["Turkey", "Flamingo", "Peacock", "Ostrich"], "el": ["Γαλοπούλα", "Φλαμίνγκο", "Παγώνι", "Στρουθοκάμηλο"] }, "correct": 0, "difficulty": 2 }
+          "answers": { "en": ["Turkey", "Flamingo", "Peacock", "Ostrich"], "el": ["Γαλοπούλα", "Φλαμίνγκο", "Παγώνι", "Στρουθοκάμηλο"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "The turkeys we eat come from Mexico. The Spanish brought them to Europe in the 16th century.", "el": "Οι γαλοπούλες που τρώμε κατάγονται από το Μεξικό. Στην Ευρώπη τις έφεραν οι Ισπανοί τον 16ο αιώνα." }, "source_url": "https://en.wikipedia.org/wiki/Domestic_turkey" }
     ]
 }

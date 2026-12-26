@@ -66,14 +66,19 @@
         { "text": { "en": "What is the most common surname in the world?", "el": "Ποιο είναι το πιο συνηθισμένο επώνυμο στον κόσμο;" },
           "answers": { "en": ["Smith", "Wang", "García", "Nguyen"], "el": ["Σμιθ", "Γουάνγκ", "Γκαρσία", "Νγκουγιέν"] }, "correct": 1, "difficulty": 2 },
         { "text": { "en": "About how long is a billion seconds?", "el": "Πόσος χρόνος είναι περίπου ένα δισεκατομμύριο δευτερόλεπτα;" },
-          "answers": { "en": ["32 years", "3 years", "32 days", "320 years"], "el": ["32 χρόνια", "3 χρόνια", "32 μέρες", "320 χρόνια"] }, "correct": 0, "difficulty": 2 },
+          "answers": { "en": ["32 years", "3 years", "32 days", "320 years"], "el": ["32 χρόνια", "3 χρόνια", "32 μέρες", "320 χρόνια"] }, "correct": 0, "difficulty": 2,
+          "explanation": { "en": "A million seconds is under 12 days, but a billion is almost 32 years.", "el": "Ένα εκατομμύριο δευτερόλεπτα είναι λιγότερο από 12 μέρες, ενώ ένα δισεκατομμύριο είναι σχεδόν 32 χρόνια." }, "source_url": "https://en.wikipedia.org/wiki/1,000,000,000" },
         { "text": { "en": "What is the smallest group in which two people probably share a birthday?", "el": "Ποια είναι η μικρότερη παρέα όπου δύο άτομα μάλλον έχουν γενέθλια την ίδια μέρα;" },
-          "answers": { "en": ["23 people", "183 people", "100 people", "57 people"], "el": ["23 άτομα", "183 άτομα", "100 άτομα", "57 άτομα"] }, "correct": 0, "difficulty": 3 },
+          "answers": { "en": ["23 people", "183 people", "100 people", "57 people"], "el": ["23 άτομα", "183 άτομα", "100 άτομα", "57 άτομα"] }, "correct": 0, "difficulty": 3,
+          "explanation": { "en": "23 people make 253 different pairs, so the chance of a shared birthday is just over 50%.", "el": "Τα 23 άτομα κάνουν 253 διαφορετικά ζευγάρια, οπότε η πιθανότητα για κοινά γενέθλια ξεπερνά λίγο το 50%." }, "source_url": "https://en.wikipedia.org/wiki/Birthday_problem" },
         { "text": { "en": "What were the inventors of bubble wrap trying to make?", "el": "Τι προσπαθούσαν να φτιάξουν οι εφευρέτες του πλαστικού με τις φουσκάλες;" },
-          "answers": { "en": ["A pool cover", "A raincoat", "Wallpaper", "A mattress"], "el": ["Κάλυμμα πισίνας", "Αδιάβροχο", "Ταπετσαρία τοίχου", "Στρώμα ύπνου"] }, "correct": 2, "difficulty": 2 },
+          "answers": { "en": ["A pool cover", "A raincoat", "Wallpaper", "A mattress"], "el": ["Κάλυμμα πισίνας", "Αδιάβροχο", "Ταπετσαρία τοίχου", "Στρώμα ύπνου"] }, "correct": 2, "difficulty": 2,
+          "explanation": { "en": "In 1957 they wanted a 3D plastic wallpaper. The idea flopped, but the result was good for packing.", "el": "Το 1957 ήθελαν μια ανάγλυφη πλαστική ταπετσαρία. Η ιδέα απέτυχε, αλλά το υλικό έκανε για συσκευασίες." }, "source_url": "https://en.wikipedia.org/wiki/Bubble_wrap" },
         { "text": { "en": "What is the national animal of Scotland?", "el": "Ποιο είναι το εθνικό ζώο της Σκωτίας;" },
-          "answers": { "en": ["The sheep", "The unicorn", "The golden eagle", "The red deer"], "el": ["Το πρόβατο", "Ο μονόκερος", "Ο χρυσαετός", "Το κόκκινο ελάφι"] }, "correct": 1, "difficulty": 2 },
+          "answers": { "en": ["The sheep", "The unicorn", "The golden eagle", "The red deer"], "el": ["Το πρόβατο", "Ο μονόκερος", "Ο χρυσαετός", "Το κόκκινο ελάφι"] }, "correct": 1, "difficulty": 2,
+          "explanation": { "en": "Two unicorns held up Scotland's old royal coat of arms. Today one shares Britain's with the English lion.", "el": "Δύο μονόκεροι στήριζαν το παλιό βασιλικό οικόσημο της Σκωτίας. Σήμερα ένας στηρίζει το βρετανικό, μαζί με το λιοντάρι της Αγγλίας." }, "source_url": "https://en.wikipedia.org/wiki/National_symbols_of_Scotland" },
         { "text": { "en": "What did a 1970s ad campaign turn into Japan's Christmas meal?", "el": "Ποιο φαγητό έγινε χριστουγεννιάτικο έθιμο στην Ιαπωνία με μια καμπάνια της δεκαετίας του ’70;" },
-          "answers": { "en": ["Pizza", "Fried chicken", "Sushi", "Roast turkey"], "el": ["Η πίτσα", "Το τηγανητό κοτόπουλο", "Το σούσι", "Η ψητή γαλοπούλα"] }, "correct": 1, "difficulty": 2 }
+          "answers": { "en": ["Pizza", "Fried chicken", "Sushi", "Roast turkey"], "el": ["Η πίτσα", "Το τηγανητό κοτόπουλο", "Το σούσι", "Η ψητή γαλοπούλα"] }, "correct": 1, "difficulty": 2,
+          "explanation": { "en": "KFC's campaign worked so well that its shops take Christmas reservations months ahead.", "el": "Η καμπάνια των KFC πέτυχε τόσο, που τα καταστήματα δέχονται χριστουγεννιάτικες κρατήσεις μήνες πριν." }, "source_url": "https://en.wikipedia.org/wiki/Observance_of_Christmas_by_country#Japan" }
     ]
 }
