@@ -7,6 +7,7 @@ use App\Events\RoomUpdated;
 use App\Models\Player;
 use App\Models\Room;
 use App\Models\Round;
+use Illuminate\Support\Facades\Broadcast;
 use Throwable;
 
 trait BroadcastsRoomUpdates
@@ -21,12 +22,26 @@ trait BroadcastsRoomUpdates
     protected function announce(Room $room, string $reason): void
     {
         try {
-            $pending = broadcast(new RoomUpdated($room->fresh() ?? $room, $reason))->toOthers();
+            $pending = broadcast(new RoomUpdated($room->fresh() ?? $room, $reason));
+
+            if ($this->senderHasLiveConnection()) {
+                $pending->toOthers();
+            }
 
             unset($pending);
         } catch (Throwable $exception) {
             report($exception);
         }
+    }
+
+    /**
+     * Only a page with an open live connection can be left out of its own broadcast. Until the
+     * connection opens, Livewire sends the text "undefined" as its socket id, and with that
+     * the Pusher client refuses to send the event to anyone.
+     */
+    private function senderHasLiveConnection(): bool
+    {
+        return preg_match('/\A\d+\.\d+\z/', (string) Broadcast::socket()) === 1;
     }
 
     /**
