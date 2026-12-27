@@ -3,8 +3,8 @@
 `docker-compose.production.yml` runs QuizPal on a server that Coolify manages. `INSTALLATION.md` describes the other way,
 directly on a server with nginx and Supervisor. Both work from the same `main` branch.
 
-Tried once on a Mac on 27 December 2026, with test values only. It has not run on a server yet: see
-[What the Mac could not prove](#what-the-mac-could-not-prove).
+The live site has run this way since 27 December 2026. It was tried [on a Mac](#what-was-tried-on-the-mac) first, and then
+[on the server](#what-was-checked-on-the-server).
 
 | Service | What it does |
 |---|---|
@@ -56,7 +56,8 @@ The volumes are made by hand so that deleting the application in Coolify leaves 
 In Coolify:
 
 1. Create `quizpal-mysql`: MySQL 8.4, **without a time zone setting** (it must run in UTC, see below), one database and
-   one user with rights on that database only.
+   one user with rights on that database only. Then `ALTER DATABASE <name> COLLATE utf8mb4_unicode_ci`: MySQL's image gives
+   it another default than Laravel uses.
 2. Create the application: build pack Docker Compose, location `/docker-compose.production.yml`, branch `main`. The
    domain of `web` is `https://quizpal.theograms.com:8080`.
 3. Turn on "Connect To Predefined Network", so that the application reaches `quizpal-mysql`.
@@ -74,7 +75,7 @@ It takes a snapshot, migrates, updates the question bank and runs the one-time o
 to go back. Run it after importing a database too.
 
 **Deploy when nobody is playing.** Coolify has no rolling updates for Compose applications, so the site is away for
-about 20 seconds. Pages that are open then show an error box. After closing it or reloading, the game goes on with the
+about 30 seconds. Pages that are open then show an error box. After closing it or reloading, the game goes on with the
 same players.
 
 ## The database runs in UTC
@@ -113,17 +114,19 @@ the old way:
 - The visitor's address is right behind a proxy, also when the visitor sends a false one.
 - Memory without load: about 50 MB for each PHP container, 5 MB for Redis, 450 MB for MySQL.
 
-## What the Mac could not prove
+## What was checked on the server
 
-Check these on the server, before the site moves:
+On 27 December 2026, before the site moved:
 
-- [ ] The live `.env` has no other variable that this compose file doesn't pass. Compare the names only. Whatever is not
-      passed gets its default from `config/`
-- [ ] Coolify accepts the compose file as it is: shared settings (`<<: *app`), external volumes, and the log folder with
-      `create_host_path: false`
-- [ ] uid 33 can write to `/data/logs/quizpal` and to the volumes (a Mac is less strict about owners than Linux)
-- [ ] The whole stack on x86_64
-- [ ] Live games through Cloudflare and Coolify's proxy, and the visitor's real address behind both. Coolify's proxy must
-      trust Cloudflare's address ranges
-- [ ] Memory with real players, and how long a deployment keeps the site away
-- [ ] The import of the real database, with its times
+- Coolify takes the compose file as it is: shared settings (`<<: *app`), external volumes, and the log folder with
+  `create_host_path: false`. The whole stack runs on x86_64.
+- uid 33 can write to `/data/logs/quizpal` and to the volumes.
+- Two games at once with four browsers, through Cloudflare and Coolify's proxy. A connection that stayed quiet for 150
+  seconds was still open.
+- The visitor's real address arrives, also when the visitor sends a false one. For that, Coolify's proxy must trust
+  Cloudflare's address ranges.
+- The import of the real database: every table was identical afterwards, times included.
+- This compose file passes every setting that the old installation used, except `MAIL_FROM_NAME`. Until it passes that one
+  too, backup warnings would come from "Example".
+- A deployment takes about a minute, and the site is away for about 32 seconds of it.
+- Memory with hardly any players: about 430 MB for everything, MySQL included. **Not measured yet:** with many players.

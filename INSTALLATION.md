@@ -89,6 +89,10 @@ composer test               # Pint, PHPStan and the test suite, as the CI workfl
 
 ## Production deployment
 
+The live site runs in containers under Coolify, as described in
+[resources/scripts/docker/README.md](resources/scripts/docker/README.md). This chapter is the other way, for a server
+without containers.
+
 QuizPal is a standard Laravel application plus one long-running Reverb process. The steps below install the
 application first and add Reverb last, so the site is usable at every point: until Reverb is running, the game
 works through its 10-second polling fallback.

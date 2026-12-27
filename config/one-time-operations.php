@@ -7,9 +7,10 @@
 |
 | Data changes that must run exactly once on every environment, the way a
 | migration changes the schema. Create one with `php artisan operations:make
-| <Name>`; `composer update-app` runs the pending ones on the next deploy
-| with `php artisan operations:process --sync`. The server runs no queue
-| worker, so operations always run synchronously during the update.
+| <Name>`; the next deploy runs the pending ones with `php artisan
+| operations:process --sync` (`quizpal-release` in containers, `composer
+| update-app` without them). The server runs no queue worker, so operations
+| always run synchronously during the update.
 |
 */
 

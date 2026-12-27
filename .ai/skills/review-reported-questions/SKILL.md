@@ -14,14 +14,17 @@ set and `verified_at` is empty or older. This skill reviews those questions and 
 - **Wrong:** fix it in the question JSON file and commit. After the owner deploys, the next run of this skill
   finds the corrected content on production and verifies it.
 
-Production runs on the owner's VPS (`ssh parkingmou`, app in `/var/www/quizpal`, PHP binary `php8.3`). Follow the
-owner's server notes (see the global CLAUDE.md). Announce each step, read before writing, and stop and ask on
-anything unexpected.
+Production runs in containers (`resources/scripts/docker/README.md`). **Run the commands of steps 1 and 5 in its `web`
+container.** On this computer they would read and change the local database instead. This repository is public, so how to
+reach the server isn't written here: it is in Claude's private notes (memory) about QuizPal's production. Without those
+notes, ask the owner. Announce each step, read before writing, and stop and ask on anything unexpected.
 
 ## 1. Fetch the list (read-only)
 
+In production's `web` container:
+
 ```bash
-ssh parkingmou 'cd /var/www/quizpal && php8.3 artisan quiz:reported-questions --json'
+php artisan quiz:reported-questions --json
 ```
 
 Each entry has `id`, `category.slug`, `category.source` (`custom` or `opentdb`), `reported_at`, `verified_at`,
@@ -30,8 +33,8 @@ to do. Say so and stop.
 
 ## 2. Find each question in the repository
 
-Question content lives in JSON files. `QuestionSeeder` re-imports them on every deploy, matching rows by
-category and English text:
+Question content lives in JSON files. `quizpal-release`, which runs after every deployment, re-imports them with
+`QuestionSeeder`, matching rows by category and English text:
 
 - `database/data/questions/*.json`: the built-in bilingual bank (`category.source` `custom`).
 - `database/data/opentdb/*.json`: the Open Trivia DB snapshot (`opentdb-<id>` slugs). One question per line. The
@@ -75,10 +78,10 @@ Fact-check with web search and keep one source link per verdict. If the evidence
 
 Show one table: id, category, verdict (correct / fixed / unclear / already fixed, not deployed), reason, source
 link, and the change you made. Then ask the owner to confirm marking the **correct** ones verified on
-production. Only after a yes:
+production. Only after a yes, in production's `web` container:
 
 ```bash
-ssh parkingmou 'cd /var/www/quizpal && php8.3 artisan quiz:verify-questions <id> <id> …'
+php artisan quiz:verify-questions <id> <id> …
 ```
 
 Never verify a question whose fix is not live on production yet. Check that the command's output says
@@ -89,5 +92,5 @@ Never verify a question whose fix is not live on production yet. Check that the 
 Another Claude session may be working in the same checkout. Before committing, run `git log --oneline -3` and
 `git status --short`. Use a branch if the owner asks for one, stage the JSON files by explicit path (never
 `git add -A`), and commit with a message that names the question ids and what was wrong. Do not push or deploy
-unless the owner asks. Once the owner deploys with `composer update-app`, run this skill again to verify the
-fixed questions.
+unless the owner asks. Once the new version is deployed and `quizpal-release` has run, run this skill again to verify
+the fixed questions.
