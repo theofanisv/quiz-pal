@@ -9,7 +9,7 @@
 # Only for its mysqldump. Keep the version equal to the MySQL server's.
 FROM mysql:8.4.11 AS mysql
 
-FROM serversideup/php:8.3-fpm-nginx-bookworm-v4.5.1
+FROM serversideup/php:8.3-fpm-nginx-bookworm-v5.2.9
 
 USER root
 
@@ -18,10 +18,14 @@ USER root
 COPY --from=mysql /usr/bin/mysqldump /usr/local/bin/mysqldump
 RUN mysqldump --version
 
-# The image's nginx replaces the proxy's address with the visitor's before PHP sees it.
-# Laravel then no longer recognises the proxy (TRUSTED_PROXIES), ignores its
+# By default the image's nginx replaces the proxy's address with the visitor's before PHP sees
+# it. Laravel then no longer recognises the proxy (TRUSTED_PROXIES), ignores its
 # X-Forwarded-Proto and writes every link as http://. Laravel resolves both itself.
-RUN rm /etc/nginx/server-opts.d/remoteip.conf
+ENV TRUSTED_PROXY=off
+
+# With OPcache on, the image no longer looks whether a file has changed. `artisan optimize` in a
+# running container would then change nothing until a restart.
+ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS=1
 
 # When the container stops, nginx waits for every open connection, and a player's WebSocket never
 # ends by itself. After 5 seconds it closes them; without this Docker has to kill the container.
